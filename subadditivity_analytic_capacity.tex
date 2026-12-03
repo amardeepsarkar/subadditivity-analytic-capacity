@@ -1,0 +1,862 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{result}[theorem]{Result}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{question}[theorem]{Question}
+\numberwithin{equation}{section}
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Chat}{\widehat{\mathbb{C}}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Om}{\Omega}
+\newcommand{\Omh}{\widehat{\Omega}}
+\newcommand{\Omt}{\widetilde{\Omega}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\cS}{\mathcal{S}}
+\newcommand{\cK}{\mathcal{K}}
+\newcommand{\cB}{\mathcal{B}}
+\newcommand{\cN}{\mathcal{N}}
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\conj}[1]{\overline{#1}}
+\newcommand{\Dbar}{\overline{D}}
+
+\begin{document}
+
+\title{Subadditivity of analytic capacity}
+
+\author{Amar Deep Sarkar}
+\address{School of Basic Sciences, Indian Institute of Technology Bhubaneswar, Argul, Khordha 752050, Odisha, India}
+% \email{}  % to be added
+
+\subjclass[2020]{Primary 30C85; Secondary 30C40, 30F10, 14K25}
+\keywords{Analytic capacity, subadditivity, submodularity, Szeg\H{o} kernel, Garabedian kernel, Schottky double, theta functions, Fay's determinant formula}
+
+\begin{abstract}
+For a compact set $K\subset\C$ let $\gamma(K)$ denote its analytic capacity. We prove that $\gamma$ is submodular on finite families of pairwise disjoint closed disks: if $\Dbar_1,\dots,\Dbar_N$ are pairwise disjoint closed disks and $K_T:=\bigcup_{j\in T}\Dbar_j$, then $\gamma(K_{A\cup B})+\gamma(K_{A\cap B})\le\gamma(K_A)+\gamma(K_B)$ for all $A,B\subset\{1,\dots,N\}$. Together with a theorem of Younsi and Ransford, this gives $\gamma(E\cup F)\le\gamma(E)+\gamma(F)$ for all compact sets $E,F\subset\C$, which answers the subadditivity question for analytic capacity. The proof is based on the function $\Psi_\Om=|q|^2-|H|^2$ on a circle domain $\Om$, where $q$ is the Garabedian function and $H$ is the Szeg\H{o} kernel at infinity. We compute the derivative of $\Psi_\Om$ with respect to the radii and show, using the Schottky double of $\Om$, Fay's determinant formula for the Szeg\H{o} kernel and an inequality of Regev and Stephens-Davidowitz for Gaussian measures on lattices, that its kernel is nonnegative.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+Let $K\subset\C$ be a compact set. The \emph{analytic capacity} of $K$ is
+\[
+\gamma(K):=\sup\big\{|f'(\infty)| : f \text{ is holomorphic on } \Chat\setminus K,\ |f|\le 1,\ f(\infty)=0\big\},
+\]
+where $f'(\infty):=\lim_{z\to\infty}zf(z)$.
+It was introduced by Ahlfors~\cite{Ahl47} in connection with Painlev\'e's problem: $K$ is removable for bounded holomorphic functions if and only if $\gamma(K)=0$. Vitushkin~\cite{Vit67} showed that analytic capacity plays a central role in uniform rational approximation, and conjectured that $\gamma$ is semiadditive, i.e., that $\gamma(E\cup F)\le C(\gamma(E)+\gamma(F))$ for an absolute constant $C$. This was proved by Tolsa~\cite{Tol03}, who showed that $\gamma$ is in fact countably semiadditive. The question whether one can take $C=1$, i.e., whether
+\begin{equation}\label{eq:subadd}
+\gamma(E\cup F)\le\gamma(E)+\gamma(F)\qquad\text{for all compact sets } E,F\subset\C,
+\end{equation}
+also goes back to Vitushkin (see~\cite{Sui84}) and has remained open; see~\cite{YR13,NGV24}. Suita~\cite{Sui84} proved \eqref{eq:subadd} when $E$ and $F$ are disjoint continua. Younsi and Ransford~\cite{YR13} developed a method for computing analytic capacity and, using the discrete approach of Melnikov~\cite{Mel95}, reduced \eqref{eq:subadd} to unions of disks. We shall use their reduction in the following form.
+
+\begin{result}[{\cite[Theorem~7.1]{YR13}}]\label{res:YR}
+The following are equivalent:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $\gamma(E\cup F)\le\gamma(E)+\gamma(F)$ for all compact sets $E,F\subset\C$;
+\item $\gamma(E\cup F)\le\gamma(E)+\gamma(F)$ for all disjoint compact sets $E,F$ that are finite unions of disjoint closed disks, all with the same radius.
+\end{enumerate}
+\end{result}
+
+Younsi and Ransford also showed that, for such unions of disks of radius $r$ with fixed centers, the ratio $R(r):=\gamma(E_r\cup F_r)/(\gamma(E_r)+\gamma(F_r))$ satisfies $R(r)=1-Cr^2+O(r^3)$ as $r\to0$ with $C>0$ \cite[Theorem~7.3]{YR13}; they conjectured that $R$ is decreasing in $r$ \cite[Conjecture~8.1]{YR13} and proved this for two disks \cite[Theorem~8.2]{YR13}. Numerical computations in~\cite{YR13} and~\cite{NGV24} support \eqref{eq:subadd}.
+
+In this article we prove \eqref{eq:subadd}. In fact we prove a stronger statement for finite families of disjoint disks.
+
+\subsection{Main results}
+
+Now we present our first main result which shows that, on families of pairwise disjoint closed disks, analytic capacity is submodular.
+
+\begin{theorem}\label{thm:submod}
+Suppose that $\Dbar_1,\dots,\Dbar_N$ are pairwise disjoint closed disks in $\C$. For $T\subset\{1,\dots,N\}$ let $K_T:=\bigcup_{j\in T}\Dbar_j$, with $K_\emptyset:=\emptyset$. Then
+\[
+\gamma(K_{A\cup B})+\gamma(K_{A\cap B})\le\gamma(K_A)+\gamma(K_B)\qquad\text{for all } A,B\subset\{1,\dots,N\}.
+\]
+\end{theorem}
+
+\begin{remark}\label{rem:submod}
+The radii of the disks in Theorem~\ref{thm:submod} are arbitrary. Since $\gamma$ is monotone and $\gamma(\emptyset)=0$, Theorem~\ref{thm:submod} says that $T\mapsto\gamma(K_T)$ is a polymatroid rank function. Taking $A\cap B=\emptyset$ gives $\gamma(K_A\cup K_B)\le\gamma(K_A)+\gamma(K_B)$.
+\end{remark}
+
+Combining Theorem~\ref{thm:submod} with Result~\ref{res:YR}, we obtain our second main result.
+
+\begin{theorem}\label{thm:subadd}
+For all compact sets $E,F\subset\C$,
+\[
+\gamma(E\cup F)\le\gamma(E)+\gamma(F).
+\]
+Consequently, $\gamma(E_1\cup\dots\cup E_m)\le\sum_{k=1}^m\gamma(E_k)$ for all compact sets $E_1,\dots,E_m\subset\C$.
+\end{theorem}
+
+\begin{remark}\label{rem:subadd}
+Theorem~\ref{thm:subadd} answers the subadditivity question \eqref{eq:subadd}. It does not address the monotonicity of the ratio $R$ conjectured in \cite[Conjecture~8.1]{YR13}. Whether $\gamma(E\cup F)+\gamma(E\cap F)\le\gamma(E)+\gamma(F)$ holds for all compact sets $E,F$ is not known to us.
+\end{remark}
+
+\subsection{The function \texorpdfstring{$\Psi_\Om$}{Psi} and its variation}
+
+Let $\Om=\Chat\setminus\bigcup_{j=1}^n\Dbar(z_j,r_j)$ be a \emph{circle domain}, i.e., the complement of finitely many pairwise disjoint closed disks. Let $q$ be the Garabedian function of $\Om$ and let $H$ be the Szeg\H{o} kernel of $\Om$ at $\infty$, normalized as in Section~\ref{sec:prelim}; thus $q(\infty)=1$, $H(z)=\gamma(E)/z+O(z^{-2})$ as $z\to\infty$, and $f:=H/q$ is an Ahlfors function of $E:=\Chat\setminus\Om$. We consider
+\[
+\Psi_\Om(w):=|q(w)|^2-|H(w)|^2=|q(w)|^2\big(1-|f(w)|^2\big),\qquad w\in\Om.
+\]
+Then $\Psi_\Om>0$ on $\Om$ and $\Psi_\Om=0$ on $\partial\Om$ (Lemma~\ref{lem:Psi}), and the derivatives of $\gamma(E)$ with respect to the radii are the boundary fluxes of $\Psi_\Om$:
+\[
+\frac{\partial\gamma(E)}{\partial r_j}=\frac{1}{4\pi}\int_{\partial D_j}\partial_n\Psi_\Om\,ds
+\]
+(Corollary~\ref{cor:hadamard}). The function $\Psi_\Om$ also has a direct meaning. By a theorem of Smith \cite[Theorem~2.2]{Smi74}, for $\zeta\in\Om\setminus\{\infty\}$,
+\begin{equation}\label{eq:smith}
+\gamma\big(E\cup\Dbar(\zeta,\varepsilon)\big)=\gamma(E)+\varepsilon\,\Psi_\Om(\zeta)+O(\varepsilon^2)\qquad(\varepsilon\to0);
+\end{equation}
+in Smith's notation $\Psi_\Om=2\pi|\psi|(1-|f|^2)$, where $\psi=q^2/(2\pi i)$ is the Garabedian function. Thus $\Psi_\Om(\zeta)$ is the rate at which $\gamma$ increases when a small disk centered at $\zeta$ is added to $E$. Smith also observed that subadditivity of $\gamma$ would imply $\Psi_\Om\le1$. Our main technical result computes the derivatives of $\Psi_\Om(w)$ with respect to the radii and shows that they are nonpositive.
+
+\begin{theorem}\label{thm:main}
+Suppose that $\Om=\Chat\setminus\bigcup_{j=1}^n\Dbar(z_j,r_j)$ is a circle domain and $w\in\Om\setminus\{\infty\}$. Then there is a real-analytic function $K_w$ on $\partial\Om$, given by \eqref{eq:Kw}, such that
+\[
+\frac{\partial\Psi_\Om(w)}{\partial r_j}=-\frac{1}{2\pi}\int_{\partial D_j}K_w(\zeta)\,ds(\zeta),\qquad j=1,\dots,n,
+\]
+and
+\begin{equation}\label{eq:main-identity}
+K_w(\zeta)=\frac{|\Lambda_w(\zeta)|^2}{\Psi_\Om(w)}+\pi^2\,\Psi_\Om(w)\,\mathbf v(\zeta)^T\,\Gamma(w)\,\mathbf v(\zeta),\qquad\zeta\in\partial\Om.
+\end{equation}
+Here $\Lambda_w$ is the function defined in \eqref{eq:FGP}, $\mathbf v(\zeta)\in\R^{n-1}$ is the vector of normal derivatives at $\zeta$ (in the direction of $\Om$) of the harmonic measures of $\partial D_1,\dots,\partial D_{n-1}$, and $\Gamma(w)$ is a positive semidefinite $(n-1)\times(n-1)$ matrix, defined in \eqref{eq:Gamma} as the difference of the covariance matrices of two discrete Gaussian distributions on $\Z^{n-1}$. When $n=1$ the second term in \eqref{eq:main-identity} is absent. In particular $K_w\ge0$ on $\partial\Om$.
+\end{theorem}
+
+As an application, we obtain the following monotonicity properties.
+
+\begin{corollary}\label{cor:mono}
+Fix pairwise distinct centers $z_1,\dots,z_n\in\C$, and for admissible radii $r=(r_1,\dots,r_n)$ let $\Om_r$ and $E_r$ be as above.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item If $r_j\le r'_j$ for all $j$, then $\Psi_{\Om_{r'}}(w)\le\Psi_{\Om_r}(w)$ for every $w\in\Om_{r'}$ (at $w=\infty$ both sides equal $1$).
+\item For $i\ne j$, the function $\partial\gamma(E_r)/\partial r_j$ is nonincreasing in $r_i$. In particular,
+\[
+\frac{\partial^2\gamma(E_r)}{\partial r_i\,\partial r_j}\le0.
+\]
+\end{enumerate}
+\end{corollary}
+
+\begin{remark}\label{rem:smith}
+By \eqref{eq:smith}, Corollary~\ref{cor:mono}(a) says that the rate at which $\gamma$ increases when a small disk centered at $w$ is added decreases as the disks of $E$ are enlarged. Moreover, combining \eqref{eq:smith} with Theorem~\ref{thm:subadd} and $\gamma(\Dbar(\zeta,\varepsilon))=\varepsilon$ gives $\Psi_\Om\le1$ on $\Om$ for every circle domain $\Om$.
+\end{remark}
+
+\begin{remark}\label{rem:earlier}
+Theta-function representations of the kernel functions of a planar domain on its Schottky double go back to Hejhal~\cite{Hej72} and Fay~\cite{Fay73}; see also Ball--Clancey~\cite{BC96} for the reproducing kernels of Hardy spaces on multiply connected domains, and Yamada~\cite{Yam99}, who studied, using Fay's trisecant formula, the range of certain theta quotients on Schottky doubles and the positivity of the Hessians of their logarithms. Variational formulas for kernel functions under deformations of the boundary go back to Hadamard and Schiffer; see~\cite{Sch46,Sch54}. The positivity of $\Gamma(w)$ follows from an inequality of Regev and Stephens-Davidowitz~\cite{RSD17} for Gaussian measures on lattices. To our knowledge, the identity \eqref{eq:main-identity} for the kernel $K_w$ and its positivity have not appeared before.
+\end{remark}
+
+\subsection{Idea of the proof}
+By a local criterion for submodularity (Lemma~\ref{lem:local}), Theorem~\ref{thm:submod} reduces to the inequality
+\[
+\gamma(K_J\cup\Dbar_i\cup\Dbar_j)-\gamma(K_J\cup\Dbar_i)-\gamma(K_J\cup\Dbar_j)+\gamma(K_J)\le0
+\]
+for $i\ne j$ not in $J$. We shrink $\Dbar_i$ and $\Dbar_j$ to points and write the left side as a double integral of $\partial^2\gamma/\partial r_i\partial r_j$. By the Hadamard formula, $\partial\gamma/\partial r_j$ is the flux of $\Psi$ through $\partial D_j$. Since $\Psi$ vanishes on $\partial D_j$, this flux is nonincreasing in $r_i$ as soon as $\Psi$ itself is nonincreasing in $r_i$, which is Corollary~\ref{cor:mono}(a). Hence everything reduces to the sign of $K_w$ in Theorem~\ref{thm:main}.
+
+To identify $K_w$ we first derive variation formulas for the Szeg\H{o} and Garabedian kernels (Section~\ref{sec:variation}). We then pass to the Schottky double $\Omh$ of $\Om$, a compact Riemann surface of genus $n-1$. The Garabedian and Szeg\H{o} kernels glue together to the Szeg\H{o} kernel of a spin bundle on $\Omh$ without holomorphic sections, and we show that this kernel is Fay's Szeg\H{o} kernel with the zero characteristic (Section~\ref{sec:double}). Fay's determinant formula with $m=2$ and $m=3$ expresses the Schur complement of a $3\times3$ matrix of Szeg\H{o} kernels in terms of theta functions, and comparing the second order terms on the diagonal gives $K_w$ (Section~\ref{sec:identity}). For the zero characteristic and the purely imaginary period matrix of $\Omh$, the theta function is a Gaussian sum over a lattice, and the second derivatives of its logarithm are covariance matrices of discrete Gaussian distributions. The inequality of Regev and Stephens-Davidowitz then gives the sign.
+
+The paper is organized as follows. Section~\ref{sec:prelim} collects the facts about circle domains, Hardy spaces and kernel functions that we need, with proofs adapted to our normalization. Section~\ref{sec:variation} contains the variation formulas. Section~\ref{sec:double} treats the Schottky double and the theta characteristic. Section~\ref{sec:identity} proves Theorem~\ref{thm:main}, and Section~\ref{sec:proofs} proves Theorems~\ref{thm:submod} and~\ref{thm:subadd} and Corollary~\ref{cor:mono}.
+
+\section{Preliminaries}\label{sec:prelim}
+
+\subsection{Circle domains}\label{ssec:circle}
+Throughout, $n\ge1$, $z_1,\dots,z_n\in\C$ and $r=(r_1,\dots,r_n)\in(0,\infty)^n$ satisfy $|z_j-z_k|>r_j+r_k$ for $j\ne k$; such radii are called \emph{admissible}. We write $D_j:=D(z_j,r_j)$, $E:=\bigcup_{j=1}^n\Dbar_j$ and $\Om:=\Chat\setminus E$, and $g:=n-1$. Each circle $\partial D_j$ is oriented counterclockwise, so that $\Om$ lies to the right of $\partial D_j$. For $\zeta\in\partial D_j$ let
+\[
+\tau(\zeta):=\frac{i(\zeta-z_j)}{r_j},\qquad \mathbf n(\zeta):=-i\tau(\zeta)=\frac{\zeta-z_j}{r_j},
+\]
+be the unit tangent and the unit normal pointing into $\Om$; $ds=|d\zeta|$ denotes arc length, so $d\zeta=\tau\,ds$ along $\partial E$, and $d\tau/ds=i\kappa\tau$ with $\kappa=1/r_j$ on $\partial D_j$. For a function $F$ defined near $\zeta\in\partial E$ we write $\partial_nF(\zeta):=\frac{d}{dt}F(\zeta+t\,\mathbf n(\zeta))|_{t=0}$. For a function $X(\zeta,w)$ of two variables, $X'(\zeta,w)$ denotes $\partial X(\zeta,w)/\partial\zeta$. We use the inner product
+\[
+\ip{g_1}{g_2}:=\frac{1}{2\pi}\int_{\partial E}g_1\,\conj{g_2}\,ds,\qquad \norm{g}^2:=\ip{g}{g}.
+\]
+Since $\partial E=-\partial\Om$, the residue theorem reads as follows: if $F$ is meromorphic on a neighborhood of $\conj\Om$ and $F(z)=O(z^{-2})$ as $z\to\infty$, then
+\begin{equation}\label{eq:residue}
+\frac{i}{2\pi}\int_{\partial E}F(\zeta)\,d\zeta=\sum_{p\in\Om}\Res_{\zeta=p}F(\zeta).
+\end{equation}
+
+\subsection{Laurent coordinates}\label{ssec:laurent}
+Let $\cH:=\bigoplus_{j=1}^n\ell^2(\N)$, with elements $c=(c_{j,k})_{1\le j\le n,\,k\ge1}$. For $z\in\Chat\setminus\{z_1,\dots,z_n\}$ put
+\[
+\varphi_{j,k}(z):=r_j^{k-1/2}(z-z_j)^{-k},\qquad \Phi(z):=(\varphi_{j,k}(z))_{j,k},
+\]
+and on $\partial D_j$ put $e^+_{j,k}:=\varphi_{j,k}|_{\partial D_j}$ and $e^-_{j,l}(\zeta):=r_j^{1/2-l}(\zeta-z_j)^{l-1}$, $k,l\in\N$. Writing $\zeta-z_j=r_je^{i\theta}$ we have $e^+_{j,k}=r_j^{-1/2}e^{-ik\theta}$ and $e^-_{j,l}=r_j^{-1/2}e^{i(l-1)\theta}$, so $\{e^+_{j,k}\}\cup\{e^-_{j,l}\}$ is an orthonormal basis of $L^2(\partial D_j,ds/2\pi)$. For $i\ne j$ and $\zeta\in\Dbar_j$, expanding $(\zeta-z_i)^{-k}=(z_j-z_i)^{-k}\big(1+\frac{\zeta-z_j}{z_j-z_i}\big)^{-k}$ gives
+\begin{equation}\label{eq:reexp}
+\varphi_{i,k}(\zeta)=\sum_{l\ge1}(K_{ji})_{lk}\,e^-_{j,l}(\zeta),\qquad (K_{ji})_{lk}:=(-1)^{l-1}\binom{k+l-2}{l-1}\frac{r_i^{k-1/2}r_j^{l-1/2}}{(z_j-z_i)^{k+l-1}},
+\end{equation}
+with absolute and uniform convergence on $\Dbar_j$. Put $K_{jj}:=0$ and let $\cK$ be the operator on $\cH$ with blocks $K_{ji}$.
+
+\begin{lemma}\label{lem:K}
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $\cK$ is a Hilbert--Schmidt operator and $\cK^T=-\cK$, i.e., $(K_{ij})_{kl}=-(K_{ji})_{lk}$.
+\item Let $\lambda_0:=\max_{i\ne j}r_i/(|z_i-z_j|-r_j)\in(0,1)$ if $n\ge2$, and $\lambda_0:=0$ if $n=1$ (then $\cK=0$). For $\lambda\in(\lambda_0,1)$ let $\cH_\lambda:=\{c\in\cH:\norm{c}_\lambda^2:=\sum_{j,k}\lambda^{-2k}|c_{j,k}|^2<\infty\}$. Then $\cK^*$ maps $\cH$ boundedly into $\cH_\lambda$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Let $i\ne j$, $d:=|z_j-z_i|$ and $x:=r_j/d<1$. Since $\sum_{l\ge1}\binom{k+l-2}{l-1}x^{l-1}=(1-x)^{-k}$ and $\sum a_l^2\le(\sum a_l)^2$ for $a_l\ge0$,
+\begin{equation}\label{eq:rowbound}
+\sum_{l\ge1}|(K_{ji})_{lk}|^2\le\frac{r_i^{2k-1}r_j}{d^{2k}}(1-x)^{-2k}=\frac{r_j}{r_i}\Big(\frac{r_i}{d-r_j}\Big)^{2k}.
+\end{equation}
+Since $r_i<d-r_j$, summing over $k$ shows that $K_{ji}$ is Hilbert--Schmidt. The antisymmetry follows from the symmetry of the binomial coefficient and $(z_i-z_j)^{k+l-1}=(-1)^{k+l-1}(z_j-z_i)^{k+l-1}$.
+
+(b) By the Cauchy--Schwarz inequality and \eqref{eq:rowbound}, $|(\cK^*y)_{i,k}|\le\sum_{j\ne i}(r_j/r_i)^{1/2}\lambda_0^k\norm{y}$ for $y\in\cH$. Hence $\norm{\cK^*y}_\lambda^2\le C\sum_k(\lambda_0/\lambda)^{2k}\norm{y}^2$.
+\end{proof}
+
+For $c\in\cH$ the series $g_c(z):=\sum_{j,k}c_{j,k}\varphi_{j,k}(z)$ converges absolutely and locally uniformly on $\Chat\setminus E$, since $|\varphi_{j,k}(z)|=r_j^{-1/2}(r_j/|z-z_j|)^k$, and defines a holomorphic function on $\Om$ with $g_c(\infty)=0$. If $c\in\cH_\lambda$, the series converges on $\{z:|z-z_j|>\lambda r_j\text{ for all }j\}$, a neighborhood of $\conj\Om$. We define the boundary function $\beta(c)\in L^2(\partial E)$ by
+\[
+\beta(c)|_{\partial D_j}:=\sum_{k}c_{j,k}e^+_{j,k}+\sum_{l}(\cK c)_{j,l}\,e^-_{j,l}.
+\]
+
+\begin{lemma}\label{lem:hardy}
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $\norm{\beta(c)}^2=\norm{c}^2+\norm{\cK c}^2$ for $c\in\cH$. If $c\in\cH_\lambda$ for some $\lambda<1$, then $g_c|_{\partial E}=\beta(c)$.
+\item If $G$ is holomorphic on $\Om$, continuous on $\conj\Om$ and $G(\infty)=0$, then $G=g_c$ for some $c\in\cH$ and $G|_{\partial E}=\beta(c)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) The norm identity follows from orthonormality. If $c\in\cH_\lambda$ and $\zeta\in\partial D_j$, then $\sum_k c_{j,k}\varphi_{j,k}(\zeta)$ converges absolutely, and for $i\ne j$, by \eqref{eq:reexp} and absolute convergence,
+\[
+\sum_kc_{i,k}\varphi_{i,k}(\zeta)=\sum_l(K_{ji}c_i)_l\,e^-_{j,l}(\zeta).
+\] Hence $g_c=\beta(c)$ on $\partial D_j$.
+
+(b) For $z\notin\partial E$ let $G_j(z):=\frac{i}{2\pi}\int_{\partial D_j}\frac{G(\zeta)}{\zeta-z}\,d\zeta$. By Cauchy's formula (applied on slightly smaller domains and using the continuity of $G$ on $\conj\Om$), $G=\sum_jG_j$ on $\Om$ and $\sum_jG_j=0$ on each $D_j$. Expanding $1/(\zeta-z)$ in powers of $(z-z_j)$ and of $(z-z_j)^{-1}$, and using $d\zeta=i(\zeta-z_j)r_j^{-1}ds$ on $\partial D_j$, one finds
+\[
+G_j(z)=\sum_kc_{j,k}\varphi_{j,k}(z)\ \ (|z-z_j|>r_j),\qquad G_j(z)=-\sum_l\ip{G}{e^-_{j,l}}_{\partial D_j}e^-_{j,l}(z)\ \ (|z-z_j|<r_j),
+\]
+where $c_{j,k}:=\ip{G}{e^+_{j,k}}_{\partial D_j}$; by Bessel's inequality $c\in\cH$, and $G=g_c$ on $\Om$. On $D_j$ we have $G_j=-\sum_{i\ne j}G_i=-\sum_l(\cK c)_{j,l}e^-_{j,l}$ by \eqref{eq:reexp}. Comparing Taylor coefficients at $z_j$ gives $\ip{G}{e^-_{j,l}}_{\partial D_j}=(\cK c)_{j,l}$. Thus all Fourier coefficients of $G|_{\partial D_j}$ and $\beta(c)|_{\partial D_j}$ agree.
+\end{proof}
+
+We let $E^2_0(\Om):=\{g_c:c\in\cH\}$ with the inner product $\ip{g_c}{g_{c'}}:=\ip{\beta(c)}{\beta(c')}=\ip{\cB c}{c'}_{\cH}$, where
+\[
+\cB:=I+\cK^*\cK.
+\]
+The map $c\mapsto g_c$ is injective: if $g_c\equiv0$ on $\Om$, then for each $j$ the function $\sum_kc_{j,k}\varphi_{j,k}$, which is holomorphic on $\Chat\setminus\Dbar_j$, coincides on $\Om$ with $-\sum_{i\ne j}\sum_kc_{i,k}\varphi_{i,k}$, which is holomorphic on a neighborhood of $\Dbar_j$; hence it extends to an entire function vanishing at $\infty$, so it is zero and $c_j=0$. Since $\norm{c}^2\le\ip{\cB c}{c}\le(1+\norm{\cK}^2)\norm{c}^2$, $E^2_0(\Om)$ is a Hilbert space, and by Lemma~\ref{lem:hardy} it contains, isometrically, every function holomorphic on $\Om$, continuous on $\conj\Om$ and vanishing at $\infty$. Finally, since $\cB^{-1}y=y-\cK^*\cK\cB^{-1}y$, Lemma~\ref{lem:K}(b) shows that $\cB^{-1}$ maps $\cH_\lambda$ boundedly into itself for every $\lambda\in(\lambda_0,1)$.
+
+\subsection{The Szeg\H{o} and Garabedian kernels}
+
+For $w\in\Om\setminus\{\infty\}$ the vector $\conj{\Phi(w)}$ lies in $\cH_\lambda$ for every $\lambda>\max_jr_j/|w-z_j|$. We define
+\begin{equation}\label{eq:SL}
+S(z,w):=\Phi(z)^T\cB^{-1}\conj{\Phi(w)},\qquad L(z,w):=\frac{1}{z-w}-\Phi(z)^T\,\conj{\cK\cB^{-1}}\,\Phi(w).
+\end{equation}
+
+\begin{proposition}\label{prop:kernels}
+Let $w\in\Om\setminus\{\infty\}$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $S(\cdot,w)\in E^2_0(\Om)$ and $G(w)=\ip{G}{S(\cdot,w)}$ for all $G\in E^2_0(\Om)$. Moreover $S(z,w)=\conj{S(w,z)}$.
+\item $L(\cdot,w)-1/(\cdot-w)\in E^2_0(\Om)$, and $L(z,w)=-L(w,z)$.
+\item For $\zeta\in\partial E$,
+\begin{equation}\label{eq:SLbdry}
+\conj{S(\zeta,w)}=i\,L(\zeta,w)\,\tau(\zeta).
+\end{equation}
+\item Fix the centers and let $r^0$ be admissible. For every compact set $W\subset\Om_{r^0}\setminus\{\infty\}$ there are $\lambda\in(0,1)$ and a neighborhood $N$ of $r^0$ such that $W\subset\Om_r$ for $r\in N$ and, with $U:=\{z\in\Chat:|z-z_j|>\lambda r_j^0\text{ for all }j\}$, the functions $(r,z,w)\mapsto S_r(z,w)$ and $(r,z,w)\mapsto L_r(z,w)-1/(z-w)$ are real-analytic on $N\times U\times W$ and holomorphic in $z\in U$ (in the coordinate $1/z$ near $\infty$).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) For $c\in\cH$, $g_c(w)=\ip{c}{\conj{\Phi(w)}}_\cH=\ip{\cB c}{\cB^{-1}\conj{\Phi(w)}}_\cH=\ip{g_c}{S(\cdot,w)}$. The Hermitian symmetry follows from $\cB^*=\cB$.
+
+(b) $L(\cdot,w)-1/(\cdot-w)=g_y$ with $y:=-\conj{\cK\cB^{-1}}\Phi(w)\in\cH$. Since $\cK^T=-\cK$, we have $\conj{\cK}=-\cK^*$ and $\cB^T=I+\cK\cK^*$, hence $(\cK\cB^{-1})^T=-(I+\cK\cK^*)^{-1}\cK=-\cK\cB^{-1}$. Thus $\Phi(z)^T\conj{\cK\cB^{-1}}\Phi(w)$ is antisymmetric in $(z,w)$, and so is $L$.
+
+(c) Fix $j$ and put $s:=\cB^{-1}\conj{\Phi(w)}$, which lies in $\cH_\lambda$ for some $\lambda<1$. Since $\conj{\cK}=-\cK^*$, also $y=-\conj{\cK s}=\cK^*\conj s\in\cH_\lambda$ by Lemma~\ref{lem:K}(b), so Lemma~\ref{lem:hardy}(a) applies to $L(\cdot,w)-1/(\cdot-w)=g_y$ as well. By Lemma~\ref{lem:hardy}(a), on $\partial D_j$ we have $S(\cdot,w)=\sum_ks_{j,k}e^+_{j,k}+\sum_l(\cK s)_{j,l}e^-_{j,l}$, and, since $1/(\zeta-w)=-\sum_l\varphi_{j,l}(w)e^-_{j,l}(\zeta)$ on $\partial D_j$,
+\[
+L(\cdot,w)=\sum_ky_{j,k}e^+_{j,k}+\sum_l\big((\cK y)_{j,l}-\varphi_{j,l}(w)\big)e^-_{j,l}.
+\]
+Now $\conj{e^+_{j,k}}=e^-_{j,k+1}$, $\conj{e^-_{j,1}}=e^-_{j,1}$, $\conj{e^-_{j,l}}=e^+_{j,l-1}$ for $l\ge2$, and $\tau e^+_{j,1}=ie^-_{j,1}$, $\tau e^+_{j,k}=ie^+_{j,k-1}$ for $k\ge2$, $\tau e^-_{j,l}=ie^-_{j,l+1}$. Comparing coefficients, \eqref{eq:SLbdry} on $\partial D_j$ is equivalent to the two identities $y=-\conj{\cK s}$ and $\cK y=\Phi(w)-\conj{s}$. The first holds by the definition of $y$. For the second, $-\cK\conj{\cK s}=-\cK\conj{\cK}\,\conj s=\cK\cK^*\conj s$, so it is equivalent to $(I+\cK\cK^*)\conj s=\Phi(w)$, i.e., to $\conj{\cB s}=\Phi(w)$, which holds by the definition of $s$.
+
+(d) We complexify the radii. For $r$ in a small complex neighborhood $N_\C$ of $r^0$ define $\cK(r)$ by \eqref{eq:reexp}, with $r_j^{k-1/2}:=\exp((k-\frac12)\operatorname{Log}r_j)$, and let
+\[
+\cK^\sharp(r):=\big(\conj{\cK(\conj r)}\big)^T,
+\]
+so that $\cK^\sharp(r)=\cK(r)^*$ for real $r$. Since the antisymmetry in Lemma~\ref{lem:K}(a) holds identically in $r$, we also have $\conj{\cK(\conj r)}=-\cK^\sharp(r)$. The estimates in the proof of Lemma~\ref{lem:K} hold with $r_j$ replaced by $|r_j|$; hence, for $\lambda_1\in(\lambda_0(r^0),1)$ and $N_\C$ small, $r\mapsto\cK(r)$ is holomorphic into the Hilbert--Schmidt operators on $\cH$ and $r\mapsto\cK^\sharp(r)$ is holomorphic into the bounded operators $\cH\to\cH_{\lambda_1}$. The operator $\cB(r):=I+\cK^\sharp(r)\cK(r)$ is invertible for $r$ near $r^0$, since $\cB(r^0)\ge I$. From $\cB(r)^{-1}y=y-\cK^\sharp(r)\cK(r)\cB(r)^{-1}y$ it follows that $\cB(r)^{-1}$ maps $\cH_{\lambda_1}$ into itself, holomorphically in $r$. Choose $\lambda_1$ also larger than $\max_{w\in W,j}r^0_j/|w-z_j|$ and let $\lambda\in(\lambda_1,1)$. Then the vector with entries $r_j^{k-1/2}\conj{(w-z_j)}^{-k}$ lies in $\cH_{\lambda_1}$, uniformly for $w\in W$ and $r\in N_\C$, and the pairing $\Phi_r(z)^Tc$ with $c\in\cH_{\lambda_1}$ converges absolutely and uniformly for $z\in U$ and $r$ near $r^0$. This gives the holomorphic extension in $(r,z,\conj w)$ of $S$. For $L$, note that for real $r$ we have $\conj{\cK\cB^{-1}}\Phi(w)=\conj{\cK}\,\conj{\cB}^{-1}\Phi(w)=-\cK^*(I+\cK\cK^*)^{-1}\Phi(w)$, since $\conj{\cB}=I+\cK\cK^*$. Its holomorphic extension $-\cK^\sharp(r)\big(I+\cK(r)\cK^\sharp(r)\big)^{-1}\Phi_r(w)$, where $\Phi_r(w)$ has the entries $r_j^{k-1/2}(w-z_j)^{-k}$ and $I+\cK(r)\cK^\sharp(r)$ is invertible near $r^0$, lies in $\cH_{\lambda_1}$ because $\cK^\sharp(r)$ maps $\cH$ into $\cH_{\lambda_1}$. Pairing with $\Phi_r(z)$ as before gives the holomorphic extension of $L-1/(z-w)$.
+\end{proof}
+
+\subsection{The Garabedian function, the Szeg\H{o} kernel at infinity and the Ahlfors function}
+
+Let $v\in\cH$ be the vector with $v_{j,1}:=r_j^{1/2}$ and $v_{j,k}:=0$ for $k\ge2$, let $u:=\cB^{-1}v$, and define
+\begin{equation}\label{eq:qH}
+H(z):=\Phi(z)^Tu,\qquad q(z):=1+\Phi(z)^T\conj{\cK u}.
+\end{equation}
+
+\begin{lemma}\label{lem:qH}
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item We have
+\[
+H(z)=\lim_{a\to\infty}\conj{a}\,S(z,a)
+\]
+locally uniformly, with all derivatives, on a neighborhood of $\conj\Om$, and
+\[
+q(z)=\lim_{a\to\infty}a\,L(a,z)=-\lim_{a\to\infty}a\,L(z,a)
+\]
+locally uniformly, with all $z$-derivatives, on compact subsets of a neighborhood of $\conj\Om\setminus\{\infty\}$, i.e., at finite points, including the points of the circles $\partial D_j$. (The last limits do not hold near $z=\infty$: for $\Om=\Chat\setminus\Dbar(0,1)$ we have $aL(a,z)=a/(a-z)$, which has a pole at $z=a$ and vanishes at $z=\infty$, whereas $q(\infty)=1$.)
+\item For $\zeta\in\partial E$,
+\begin{equation}\label{eq:qHbdry}
+\conj{H(\zeta)}=-i\,q(\zeta)\,\tau(\zeta),\qquad \conj{q(\zeta)}=-i\,H(\zeta)\,\tau(\zeta).
+\end{equation}
+In particular $|q|=|H|$ on $\partial E$.
+\item $q-1\in E^2_0(\Om)$ and $\ip{G}{q}=0$ for every $G\in E^2_0(\Om)$.
+\item $\gamma(E)=\norm{q}^2=\norm{H}^2=\lim_{z\to\infty}zH(z)=\ip{\cB^{-1}v}{v}_\cH$.
+\end{enumerate}
+\end{lemma}
+
+For (d) we use Garabedian's duality.
+
+\begin{result}[{Garabedian~\cite{Gar49}; in this form \cite[Theorem~3.2]{YR13}}]\label{res:garabedian}
+If $E$ is bounded by finitely many disjoint analytic Jordan curves and $\Om=\Chat\setminus E$, then
+\[
+\gamma(E)=\min\Big\{\frac{1}{2\pi}\int_{\partial\Om}|G|^2ds : G \text{ holomorphic on } \Om,\ \text{continuous on } \conj\Om,\ G(\infty)=1\Big\}.
+\]
+\end{result}
+
+\begin{proof}[Proof of Lemma~\ref{lem:qH}]
+(a) As $a\to\infty$, $a\Phi(a)\to v$ in $\cH_\lambda$ for every $\lambda<1$, since $a\varphi_{j,k}(a)=r_j^{k-1/2}a(a-z_j)^{-k}$. Hence $\conj aS(z,a)=\Phi(z)^T\cB^{-1}\conj{a\Phi(a)}\to\Phi(z)^Tu$ locally uniformly on a neighborhood of $\conj\Om$. Next, by the antisymmetry of $\conj{\cK\cB^{-1}}$,
+\[
+aL(a,z)=\frac{a}{a-z}+\Phi(z)^T\,\conj{\cK\cB^{-1}}\,\big(a\Phi(a)\big),
+\]
+and $\conj{\cK\cB^{-1}}=-\cK^*(I+\cK\cK^*)^{-1}$ maps $\cH$ into $\cH_\lambda$ by Lemma~\ref{lem:K}(b), so the second term converges to $\Phi(z)^T\conj{\cK\cB^{-1}}v$ locally uniformly on a neighborhood of $\conj\Om$. The first term converges to $1$ locally uniformly, with all derivatives, at finite $z$. Since $v$ is real, $\conj{\cK\cB^{-1}}v=\conj{\cK u}$. The last identity follows from $L(a,z)=-L(z,a)$.
+
+(b) Multiply \eqref{eq:SLbdry}, with $w=a$, by $a$ and let $a\to\infty$: $a\conj{S(\zeta,a)}=\conj{\conj aS(\zeta,a)}\to\conj{H(\zeta)}$ and $aL(\zeta,a)\to-q(\zeta)$. This gives the first identity; the second is its complex conjugate multiplied by $\tau$.
+
+(c) $q-1=g_{\conj{\cK u}}\in E^2_0(\Om)$. If $G=g_c$ with $c$ finitely supported, then by \eqref{eq:qHbdry} and \eqref{eq:residue},
+\[
+\ip{G}{q}=\frac{1}{2\pi}\int_{\partial E}G\,(-iH\tau)\,ds=-\frac{i}{2\pi}\int_{\partial E}GH\,d\zeta=0,
+\]
+because $GH$ is holomorphic on a neighborhood of $\conj\Om$ and $O(z^{-2})$ at $\infty$. The general case follows by density.
+
+(d) By (c), $\norm{q+G}^2=\norm{q}^2+\norm{G}^2$ for $G\in E^2_0(\Om)$. By Lemma~\ref{lem:hardy}(b), every $G$ in Result~\ref{res:garabedian} satisfies $G-1\in E^2_0(\Om)$ with the same boundary values, hence $\frac{1}{2\pi}\int|G|^2ds\ge\norm{q}^2$; and $q$ itself is admissible, since it is holomorphic on a neighborhood of $\conj\Om$ by Proposition~\ref{prop:kernels}(d). Thus $\gamma(E)=\norm{q}^2$. By (b), $\norm{H}=\norm{q}$. Finally $\norm{H}^2=\ip{\cB u}{u}=\ip{v}{u}$ and $zH(z)=\sum_{j,k}u_{j,k}z\varphi_{j,k}(z)\to\sum_ju_{j,1}r_j^{1/2}=\ip{u}{v}$.
+\end{proof}
+
+We also need the following nonvanishing property of the Szeg\H{o} and Garabedian kernels.
+
+\begin{result}[{Bell~\cite{Bel92}}]\label{res:bell}
+Let $\Om'$ be a bounded domain whose boundary consists of finitely many disjoint $C^\infty$ Jordan curves, and let $S'$ and $L'$ be its Szeg\H{o} and Garabedian kernels. Then $L'(z,a)\ne0$ for $z,a\in\Om'$ with $z\ne a$, and $S'(z,a)\ne0$ for $z\in\partial\Om'$ and $a\in\Om'$. Here $S'$ and $L'$ are related by $\conj{S'(z,a)}=-i\,L'(z,a)\,T'(z)$ on $\partial\Om'$, where $T'$ is the unit tangent for which $\Om'$ lies on the left.
+\end{result}
+
+\begin{lemma}\label{lem:Psi}
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $q$ has no zeros on $\conj\Om$. Consequently $f:=H/q$ is holomorphic on a neighborhood of $\conj\Om$, $|f|=1$ on $\partial E$, $|f|<1$ on $\Om$, $f(\infty)=0$ and $f'(\infty)=\gamma(E)$.
+\item $\Psi_\Om:=|q|^2-|H|^2=|q|^2(1-|f|^2)$ is positive on $\Om$ and vanishes on $\partial E$.
+\item On $\partial E$ we have $f'\ne0$, $f'\tau/f=-i|f'|$ and $\partial_n\Psi_\Om=2|q|^2|f'|$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Let $p:=z_1$ and $M(z):=1/(z-p)$. Then $\Om':=M(\Om)$ is a bounded domain bounded by $n$ circles, $M(\infty)=0\in\Om'$, and $\sqrt{M'(z)}:=i/(z-p)$ is holomorphic and zero-free on a neighborhood of $\conj\Om\setminus\{\infty\}$, with $z\sqrt{M'(z)}\to i$ as $z\to\infty$. Since $|M'|\,ds=ds'$, the map $G'\mapsto(G'\circ M)\sqrt{M'}$ is unitary from the Hardy space of $\Om'$ (with respect to $ds'/2\pi$) onto $E^2_0(\Om)$. Hence $S(z,w)=\sqrt{M'(z)}\,\conj{\sqrt{M'(w)}}\,S'(Mz,Mw)$, where $S'$ is the Szeg\H{o} kernel of $\Om'$ with respect to $ds'/2\pi$. Similarly, $\sqrt{M'(z)}\sqrt{M'(w)}L'(Mz,Mw)$ has a simple pole at $z=w$ with residue $1$, vanishes at $z=\infty$, and satisfies \eqref{eq:SLbdry}, because the positively oriented boundary of $\Om'$ corresponds to $-\partial E$; by uniqueness in \eqref{eq:SLbdry} (the difference $h$ of two such functions lies in $E^2_0(\Om)$ and satisfies $\conj 0=ih\tau$), it equals $L(z,w)$. Letting $a\to\infty$ in Lemma~\ref{lem:qH}(a) we get $q(z)=-i\sqrt{M'(z)}L'(Mz,0)$ and $H(z)=-i\sqrt{M'(z)}\,S'(Mz,0)$ for $z\ne\infty$. By Result~\ref{res:bell} (the normalization by $2\pi$ does not affect zeros), $q\ne0$ on $\Om\setminus\{\infty\}$ and $H\ne0$ on $\partial E$; since $|q|=|H|$ on $\partial E$ and $q(\infty)=1$, $q$ has no zeros on $\conj\Om$. The function $f=H/q$ is then holomorphic near $\conj\Om$, $|f|=1$ on $\partial E$ by \eqref{eq:qHbdry}, and $f(\infty)=0$; by the maximum principle $|f|<1$ on $\Om$. Finally $f'(\infty)=\lim zH(z)/q(z)=\gamma(E)$ by Lemma~\ref{lem:qH}(d).
+
+(b) is immediate from (a) and \eqref{eq:qHbdry}.
+
+(c) The function $\phi:=\log|f|$ is harmonic near $\partial E$, vanishes on $\partial E$ and is negative in $\Om$. By the Hopf lemma $\partial_n\phi<0$ on $\partial E$; since $\phi$ is constant along $\partial E$, $|\partial_n\phi|=|f'/f|=|f'|$, so $\partial_n\phi=-|f'|$ and $f'\ne0$. Writing $\log f=\phi+i\chi$ locally, the Cauchy--Riemann equations in the frame $(\tau,\mathbf n)$, with $\mathbf n=-i\tau$, give $\partial_s\chi=\partial_n\phi$, whence $f'\tau/f=i\partial_s\chi=-i|f'|$. Finally $\partial_n\Psi_\Om=-|q|^2\partial_n(e^{2\phi})=2|q|^2|f'|$ on $\partial E$.
+\end{proof}
+
+\subsection{Adding a small disk}
+
+\begin{lemma}\label{lem:smalldisk}
+Let $X\subset\C$ be compact (possibly empty, with $\dist(z_0,\emptyset):=\infty$), $z_0\in\C\setminus X$ and $0<2s<\delta\le\dist(z_0,X)$. Then
+\[
+\gamma(X)\le\gamma\big(X\cup\Dbar(z_0,s)\big)\le\Big(1+\frac{2s}{\delta-2s}\Big)\gamma(X)+2s.
+\]
+\end{lemma}
+
+\begin{proof}
+The first inequality is the monotonicity of $\gamma$. Let $h$ be holomorphic on $\Chat\setminus(X\cup\Dbar(z_0,s))$ with $|h|\le1$ and $h(\infty)=0$. Let $\Gamma$ be the circle $|\zeta-z_0|=2s$, oriented counterclockwise, and for $|z-z_0|>2s$ put
+\[
+h_2(z):=-\frac{1}{2\pi i}\int_\Gamma\frac{h(\zeta)}{\zeta-z}\,d\zeta.
+\]
+Then $h_2$ is holomorphic on $|z-z_0|>2s$, $h_2(\infty)=0$, $|h_2(z)|\le2s/(|z-z_0|-2s)$ and $|h_2'(\infty)|\le2s$. By Cauchy's formula on annuli $2s<|z-z_0|<\rho<\delta$, the function $h_1:=h-h_2$ coincides there with $\frac{1}{2\pi i}\int_{|\zeta-z_0|=\rho}\frac{h(\zeta)}{\zeta-z}\,d\zeta$, so it extends holomorphically to $D(z_0,\delta)$; hence $h_1$ is holomorphic on $\Chat\setminus X$ and $h_1(\infty)=0$. For $\rho\in(2s,\delta)$ and $|z-z_0|\ge\rho$, $z\notin X$, we have $|h_1(z)|\le1+2s/(\rho-2s)$, and by the maximum principle the same bound holds on $D(z_0,\rho)$. Letting $\rho\to\delta$ we obtain $\sup|h_1|\le1+2s/(\delta-2s)$, hence $|h_1'(\infty)|\le(1+\frac{2s}{\delta-2s})\gamma(X)$ and $|h'(\infty)|\le|h_1'(\infty)|+|h_2'(\infty)|$. Taking the supremum over $h$ proves the lemma.
+\end{proof}
+
+\section{Variation formulas}\label{sec:variation}
+
+Fix $j_0\in\{1,\dots,n\}$. For small $\varepsilon\ge0$ let $\Om_\varepsilon$ be the circle domain with the same centers and radii $r+\varepsilon e_{j_0}$, let $E_\varepsilon:=\Chat\setminus\Om_\varepsilon$, let $\ip{\cdot}{\cdot}_\varepsilon$ be the inner product of Section~\ref{ssec:circle} on $\partial E_\varepsilon$, and let $S_\varepsilon$, $L_\varepsilon$, $q_\varepsilon$, $H_\varepsilon$ and $\Psi_\varepsilon$ be the corresponding objects; a dot denotes $\frac{d}{d\varepsilon}|_{\varepsilon=0}$. By Proposition~\ref{prop:kernels}(d) these derivatives exist.
+
+The following variation formulas are of Hadamard type (cf.~\cite{Sch46}); we give a proof adapted to our normalization.
+
+\begin{proposition}\label{prop:variation}
+Let $z,w\in\Om\setminus\{\infty\}$ with $z\ne w$. For $X\in\{S,L\}$,
+\begin{equation}\label{eq:variation}
+\dot X(z,w)=\frac{1}{2\pi}\int_{\partial D_{j_0}}\Big(X(\zeta,w)L'(\zeta,z)-X'(\zeta,w)L(\zeta,z)\Big)\tau(\zeta)^2\,ds.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+The derivatives exist by Proposition~\ref{prop:kernels}(d), so it suffices to compute the right derivatives, so let $\varepsilon>0$; then $\Om_\varepsilon\subset\Om$. Parametrize $\partial D_{j_0}$ by arc length $s$ and let $\zeta_\varepsilon(s):=\zeta(s)+\varepsilon\,\mathbf n(\zeta(s))$, which parametrizes $\partial D(z_{j_0},r_{j_0}+\varepsilon)$. By Proposition~\ref{prop:kernels}(d), $S(\cdot,z)$ and $L(\cdot,z)$ extend holomorphically across $\partial E$, so we may define
+\[
+A_z(s,\varepsilon):=\conj{S(\zeta_\varepsilon(s),z)}\,|\zeta_\varepsilon'(s)|-i\,L(\zeta_\varepsilon(s),z)\,\zeta_\varepsilon'(s).
+\]
+By \eqref{eq:SLbdry}, $A_z(s,0)=0$.
+
+\emph{Step 1.} We claim that
+\begin{equation}\label{eq:step1}
+X_\varepsilon(z,w)-X(z,w)=-\frac{1}{2\pi}\int_0^{2\pi r_{j_0}}X_\varepsilon(\zeta_\varepsilon(s),w)\,A_z(s,\varepsilon)\,ds,\qquad X\in\{S,L\}.
+\end{equation}
+For $X=S$: the function $S(\cdot,z)$ is holomorphic on a neighborhood of $\conj{\Om_\varepsilon}$ and vanishes at $\infty$, so the reproducing property in $\Om_\varepsilon$ gives $S(w,z)=\ip{S(\cdot,z)}{S_\varepsilon(\cdot,w)}_\varepsilon$, i.e.,
+\[
+S(z,w)=\frac{1}{2\pi}\int_{\partial E_\varepsilon}S_\varepsilon(\zeta,w)\conj{S(\zeta,z)}\,|d\zeta|.
+\]
+On the other hand, by \eqref{eq:residue} in $\Om_\varepsilon$,
+\[
+\frac{i}{2\pi}\int_{\partial E_\varepsilon}S_\varepsilon(\zeta,w)L(\zeta,z)\,d\zeta=S_\varepsilon(z,w).
+\] Subtracting, and noting that $\conj{S(\zeta,z)}|d\zeta|-iL(\zeta,z)d\zeta$ vanishes on the circles $\partial D_j$, $j\ne j_0$, by \eqref{eq:SLbdry}, we obtain \eqref{eq:step1} for $S$. For $X=L$: by \eqref{eq:residue} in $\Om_\varepsilon$ (poles at $w$ and $z$),
+\[
+\frac{i}{2\pi}\int_{\partial E_\varepsilon}L_\varepsilon(\zeta,w)L(\zeta,z)\,d\zeta=L(w,z)+L_\varepsilon(z,w)=L_\varepsilon(z,w)-L(z,w).
+\]
+Moreover, \eqref{eq:SLbdry} in $\Om_\varepsilon$ gives $L_\varepsilon(\zeta,w)|d\zeta|=-i\,\conj{S_\varepsilon(\zeta,w)\,d\zeta}$ on $\partial E_\varepsilon$, so
+\[
+\frac{1}{2\pi}\int_{\partial E_\varepsilon}L_\varepsilon(\zeta,w)\conj{S(\zeta,z)}\,|d\zeta|=\conj{\frac{i}{2\pi}\int_{\partial E_\varepsilon}S_\varepsilon(\zeta,w)S(\zeta,z)\,d\zeta}=0
+\]
+by \eqref{eq:residue}. Subtracting the last two identities gives \eqref{eq:step1} for $L$.
+
+\emph{Step 2.} Since $\zeta_\varepsilon'=\tau(1+\varepsilon\kappa)$ and $\frac{d}{d\varepsilon}\zeta_\varepsilon=\mathbf n=-i\tau$, we get, uniformly in $s$, $A_z(s,\varepsilon)=\varepsilon\dot A_z(s)+O(\varepsilon^2)$ with
+\[
+\dot A_z=i\,\conj{S'(\zeta,z)\tau}+\kappa\conj{S(\zeta,z)}-L'(\zeta,z)\tau^2-i\kappa L(\zeta,z)\tau.
+\]
+By \eqref{eq:SLbdry}, $\kappa\conj{S(\zeta,z)}=i\kappa L(\zeta,z)\tau$, and differentiating \eqref{eq:SLbdry} along $\partial E$ gives $\conj{S'(\zeta,z)\tau}=iL'(\zeta,z)\tau^2-\kappa L(\zeta,z)\tau$. Therefore
+\[
+\dot A_z=-2L'(\zeta,z)\tau^2-i\kappa L(\zeta,z)\tau=-L'(\zeta,z)\tau^2-\frac{d}{ds}\big(L(\zeta,z)\tau\big).
+\]
+
+\emph{Step 3.} By Proposition~\ref{prop:kernels}(d), $X_\varepsilon(\zeta_\varepsilon(s),w)\to X(\zeta(s),w)$ uniformly in $s$. Dividing \eqref{eq:step1} by $\varepsilon$ and letting $\varepsilon\to0^+$,
+\[
+\dot X(z,w)=\frac{1}{2\pi}\int_{\partial D_{j_0}}X(\zeta,w)\Big(L'(\zeta,z)\tau^2+\frac{d}{ds}\big(L(\zeta,z)\tau\big)\Big)ds,
+\]
+and an integration by parts, using $\frac{d}{ds}X(\zeta,w)=X'(\zeta,w)\tau$, gives \eqref{eq:variation}.
+\end{proof}
+
+For $w\in\Om\setminus\{\infty\}$ we define the meromorphic functions on a neighborhood of $\conj\Om$
+\begin{equation}\label{eq:FGP}
+\begin{aligned}
+F_w(z)&:=\conj{q(w)}\,L(z,w)-H(w)\,S(z,w),\qquad G_w(z):=q(w)\,S(z,w)-\conj{H(w)}\,L(z,w),\\
+\Lambda_w(z)&:=q(z)F_w(z)+H(z)G_w(z),
+\end{aligned}
+\end{equation}
+and the function on $\partial E$
+\begin{equation}\label{eq:Kw}
+K_w(\zeta):=-2\re\Big[\big(q(\zeta)F_w'(\zeta)-q'(\zeta)F_w(\zeta)\big)\tau(\zeta)^2\Big].
+\end{equation}
+
+\begin{corollary}\label{cor:Psidot}
+Let $w\in\Om\setminus\{\infty\}$. Then:
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $\displaystyle\frac{\partial\Psi_\Om(w)}{\partial r_{j_0}}=-\frac{1}{2\pi}\int_{\partial D_{j_0}}K_w(\zeta)\,ds(\zeta)$;
+\item on $\partial E$, $\conj{F_w}=iG_w\tau$, $\conj{G_w}=iF_w\tau$, $\Lambda_w\tau\in\R$, and
+\begin{equation}\label{eq:Kw2}
+K_w=-\Big[\big(qF_w'-q'F_w\big)+\big(HG_w'-H'G_w\big)\Big]\tau^2.
+\end{equation}
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+(a) By Lemma~\ref{lem:qH}(a), $q_\varepsilon(w)=\lim_{a\to\infty}aL_\varepsilon(a,w)$ and $\conj{H_\varepsilon(w)}=\lim_{a\to\infty}aS_\varepsilon(a,w)$ for our fixed finite $w$. Both functions of $(\varepsilon,1/a)$ are real-analytic near $(0,0)$: in
+\[
+aL_\varepsilon(a,w)=\frac{1}{1-w/a}-\big(a\Phi_\varepsilon(a)\big)^T\,\conj{\cK_\varepsilon\cB_\varepsilon^{-1}}\,\Phi_\varepsilon(w)
+\]
+the first term is analytic in $1/a$ near $0$, and the vector $a\Phi_\varepsilon(a)$, with entries $r_j^{k-1/2}a^{1-k}(1-z_j/a)^{-k}$, depends analytically on $(\varepsilon,1/a)$; the same argument applies to $aS_\varepsilon(a,w)$, and Proposition~\ref{prop:kernels}(d) gives the dependence on $\varepsilon$. Hence $\dot q(w)=\lim_a a\dot L(a,w)$ and $\conj{\dot H(w)}=\lim_aa\dot S(a,w)$, and these are given by Proposition~\ref{prop:variation}. Since $aL(\zeta,a)\to-q(\zeta)$ and $aL'(\zeta,a)\to-q'(\zeta)$ uniformly on $\partial E$, \eqref{eq:variation} gives
+\[
+\dot q(w)=\frac{1}{2\pi}\int_{\partial D_{j_0}}\big(qL'(\cdot,w)-q'L(\cdot,w)\big)\tau^2ds,\qquad
+\conj{\dot H(w)}=\frac{1}{2\pi}\int_{\partial D_{j_0}}\big(qS'(\cdot,w)-q'S(\cdot,w)\big)\tau^2ds.
+\]
+Since $\dot\Psi(w)=2\re\big[\conj{q(w)}\dot q(w)-H(w)\conj{\dot H(w)}\big]$, we obtain $\dot\Psi(w)=\frac1\pi\re\int_{\partial D_{j_0}}(qF_w'-q'F_w)\tau^2ds$, which is (a).
+
+(b) By \eqref{eq:SLbdry} and its conjugate $\conj{L(\zeta,w)}=iS(\zeta,w)\tau$, we get
+\[
+\conj{F_w}=q(w)\conj{L(\cdot,w)}-\conj{H(w)}\,\conj{S(\cdot,w)}=iG_w\tau,
+\]
+and similarly $\conj{G_w}=iF_w\tau$. Together with \eqref{eq:qHbdry}, $\conj{\Lambda_w\tau}=\big((-iH\tau)(iG_w\tau)+(-iq\tau)(iF_w\tau)\big)\conj\tau=\Lambda_w\tau$. Differentiating $\conj q=-iH\tau$ and $\conj{F_w}=iG_w\tau$ along $\partial E$ gives $\conj{q'\tau}=-iH'\tau^2+\kappa H\tau$ and $\conj{F_w'\tau}=iG_w'\tau^2-\kappa G_w\tau$. Hence
+\[
+\conj{(qF_w'-q'F_w)\tau^2}=(-iH\tau)(iG_w'\tau-\kappa G_w)-(-iH'\tau^2+\kappa H\tau)(iG_w)=(HG_w'-H'G_w)\tau^2,
+\]
+and \eqref{eq:Kw2} follows from \eqref{eq:Kw}.
+\end{proof}
+
+\begin{corollary}[Hadamard formula]\label{cor:hadamard}
+For each $j_0$,
+\[
+\frac{\partial\gamma(E)}{\partial r_{j_0}}=\frac{1}{2\pi}\int_{\partial D_{j_0}}|q|^2|f'|\,ds=\frac{1}{4\pi}\int_{\partial D_{j_0}}\partial_n\Psi_\Om\,ds.
+\]
+\end{corollary}
+
+\begin{proof}
+By Lemma~\ref{lem:qH}(d), $\gamma(E_\varepsilon)=\lim_{w\to\infty}wH_\varepsilon(w)$, so, arguing as in the proof of Corollary~\ref{cor:Psidot}(a) and using $\conj wS(\zeta,w)\to H(\zeta)$,
+\[
+\dot\gamma=\conj{\dot\gamma}=\lim_{w\to\infty}\conj w\,\conj{\dot H(w)}=\frac{1}{2\pi}\int_{\partial D_{j_0}}(qH'-q'H)\tau^2ds=\frac{1}{2\pi}\int_{\partial D_{j_0}}f'q^2\tau^2ds,
+\]
+since $H=fq$. By \eqref{eq:qHbdry}, $q^2\tau=iq\conj H=i|q|^2\conj f=i|q|^2/f$ on $\partial E$, and by Lemma~\ref{lem:Psi}(c), $f'q^2\tau^2=i|q|^2f'\tau/f=|q|^2|f'|$. The second formula follows from Lemma~\ref{lem:Psi}(c).
+\end{proof}
+
+\section{The Schottky double and the theta characteristic}\label{sec:double}
+
+In this section we assume $n\ge2$, so that $g=n-1\ge1$; the case $n=1$ is discussed in Remark~\ref{rem:genus0}.
+
+\subsection{The double and its periods}
+
+Let $\Omt$ be a second copy of $\Om$, whose points we write $\tilde p$, with the holomorphic coordinate $\tilde z(\tilde p):=\conj{z(p)}$ on $\Omt\setminus\{\tilde\infty\}$ and $\tilde\xi:=1/\tilde z$ near $\tilde\infty$; near $\infty\in\Om$ we use $\xi:=1/z$. The \emph{Schottky double} $\Omh$ is obtained from two copies of $\conj\Om$, the second of which carries the conjugate structure (its interior is $\Omt$), by identifying each $\zeta\in\partial E$ in the first copy with the corresponding point $\tilde\zeta$ of the second. Near $\partial D_j$ we use the coordinate $x_j$ given by $x_j(p):=z(p)$ on the side of $\Om$ and $x_j(\tilde p):=z_j+r_j^2/(\tilde z(\tilde p)-\conj{z_j})$ on the side of $\Omt$; it is continuous across $\partial D_j$ and holomorphic on both sides, so $\Omh$ is a compact Riemann surface. It has genus $g=n-1$, and $\sigma(p):=\tilde p$, $\sigma(\tilde p):=p$ defines an antiholomorphic involution of $\Omh$ fixing $\partial E$.
+
+For $k=1,\dots,g$ let $\omega_k$ be the harmonic measure of $\partial D_k$ in $\Om$, i.e., the bounded harmonic function on $\Om$ with $\omega_k=\delta_{jk}$ on $\partial D_j$, $j=1,\dots,n$. It extends harmonically across each $\partial D_j$ by reflection. Put
+\[
+\eta_k:=2i\,\partial_z\omega_k,\qquad P_{jk}:=-\frac{1}{2\pi}\int_{\partial D_j}\partial_n\omega_k\,ds\quad(1\le j,k\le g).
+\]
+Writing $\tau=e^{i\phi}$ we have $\mathbf n=(\sin\phi,-\cos\phi)$ and $2i\partial_z\omega\,\tau=i\partial_s\omega-\partial_n\omega$; since $\omega_k$ is constant on each $\partial D_j$,
+\begin{equation}\label{eq:eta-bdry}
+\eta_k(\zeta)\tau(\zeta)=-\partial_n\omega_k(\zeta)\in\R,\qquad\zeta\in\partial E.
+\end{equation}
+By the reflection principle, $\eta_k\,dz$ extends to a holomorphic differential on $\Omh$ with $\sigma^*(\eta_kdz)=\conj{\eta_kdz}$; it is holomorphic at $\infty$ because $\partial_z\omega_k=O(z^{-2})$. By Green's formula, $P_{jk}=\frac{1}{2\pi}\iint_\Om\nabla\omega_j\cdot\nabla\omega_k\,dA$, so $P$ is real, symmetric and positive definite.
+
+Let $a_j:=\partial D_j$ ($1\le j\le g$), oriented counterclockwise. Choose pairwise disjoint smooth arcs $\gamma_1,\dots,\gamma_g$ in $\conj\Om$, where $\gamma_j$ starts on $\partial D_n$, ends on $\partial D_j$ and meets $\partial E$ only at its endpoints, and let $b_j$ be the closed curve $\gamma_j-\sigma(\gamma_j)$ on $\Omh$.
+
+\begin{lemma}\label{lem:periods}
+$\int_{a_j}\eta_k\,dz=2\pi P_{jk}$ and $\int_{b_j}\eta_k\,dz=2i\delta_{jk}$. Consequently $(a_1,\dots,a_g;b_1,\dots,b_g)$ is a canonical homology basis of $\Omh$, the differentials
+\[
+\nu=(\nu_1,\dots,\nu_g)^T:=\frac{1}{2\pi}P^{-1}(\eta_1,\dots,\eta_g)^Tdz
+\]
+form the basis of holomorphic differentials normalized by $\int_{a_j}\nu_k=\delta_{jk}$, and the period matrix is $\Pi=iT$ with $T:=\pi^{-1}P^{-1}$, which is positive definite.
+\end{lemma}
+
+\begin{proof}
+The first identity follows from \eqref{eq:eta-bdry}. On $\Om$, $\eta_kdz=i\,d\omega_k-d\omega_k^*$, where $\omega_k^*$ is a local harmonic conjugate. Along $\gamma_j$ this gives $\int_{\gamma_j}\eta_kdz=i\delta_{jk}-\Delta_{\gamma_j}\omega_k^*$, and since $\sigma^*(\eta_kdz)=\conj{\eta_kdz}$, $\int_{\sigma(\gamma_j)}\eta_kdz=-i\delta_{jk}-\Delta_{\gamma_j}\omega_k^*$. Subtracting gives the second identity. The curves $a_j$ and $b_k$ meet only for $j=k$, transversally at one point, the $a_j$ are pairwise disjoint and so are the $b_j$. Since each $b_j$ crosses $a_j$ from the side of $\Om$ to the side of $\Omt$, and all $a_j$ are oriented with $\Om$ on the right, the intersection numbers are $a_j\cdot b_k=\epsilon\delta_{jk}$, $a_j\cdot a_k=b_j\cdot b_k=0$ for a sign $\epsilon$ independent of $j$, and $(a;\epsilon b)$ is a canonical basis. Its period matrix is $\epsilon iT$, whose imaginary part must be positive definite by Riemann's bilinear relations; since $T$ is positive definite, $\epsilon=1$.
+\end{proof}
+
+For $x\in\C^g$ and $\alpha,\beta\in\{0,\frac12\}^g$ we write
+\[
+\theta\begin{bmatrix}\alpha\\\beta\end{bmatrix}(x):=\sum_{m\in\Z^g}\exp\big(\pi i(m+\alpha)^T\Pi(m+\alpha)+2\pi i(m+\alpha)^T(x+\beta)\big),\qquad\Theta(x):=\theta\begin{bmatrix}0\\0\end{bmatrix}(x).
+\]
+Recall that $\theta[\delta](x+e_j)=e^{2\pi i\alpha_j}\theta[\delta](x)$ and $\theta[\delta](x+\Pi e_j)=\exp(-\pi i\Pi_{jj}-2\pi ix_j-2\pi i\beta_j)\theta[\delta](x)$ for $\delta=[\alpha;\beta]$. Since $\Pi=iT$, conjugating the series and replacing $m$ by $-m-2\alpha$ shows that $\theta[\delta](x)\in\R$ for $x\in\R^g$.
+
+\subsection{The spin bundle and the Szeg\H{o} kernel of the double}\label{ssec:spin}
+
+Let $\cL$ be the holomorphic line bundle on $\Omh$ with the local frames $\sqrt{dz}$ on $\Om\setminus\{\infty\}$, $\sqrt{d\tilde z}$ on $\Omt\setminus\{\tilde\infty\}$, $\sqrt{d\xi}$ near $\infty$, $\sqrt{d\tilde\xi}$ near $\tilde\infty$ and $\sqrt{dx_j}$ near $\partial D_j$, with the transition rules
+\[
+\sqrt{dz}=i\xi^{-1}\sqrt{d\xi},\qquad\sqrt{d\tilde z}=-i\tilde\xi^{-1}\sqrt{d\tilde\xi},\qquad\sqrt{dx_j}=\sqrt{dz}\ \text{on }\Om,\qquad\sqrt{dx_j}=\frac{ir_j}{\tilde z-\conj{z_j}}\sqrt{d\tilde z}\ \text{on }\Omt.
+\]
+Squaring the transition functions gives those of the canonical bundle, so $\cL\otimes\cL\cong K_{\Omh}$. If $f$ and $\tilde f$ are holomorphic on $\Om\setminus\{\infty\}$ and $\Omt\setminus\{\tilde\infty\}$ and continuous up to $\partial D_j$, then $f\sqrt{dz}$ and $\tilde f\sqrt{d\tilde z}$ define a holomorphic section of $\cL$ near $\partial D_j$ if and only if
+\begin{equation}\label{eq:glue}
+\tilde f(\conj\zeta)=f(\zeta)\,\tau(\zeta),\qquad\zeta\in\partial D_j.
+\end{equation}
+Indeed, in the frame $\sqrt{dx_j}$ the section is $F\sqrt{dx_j}$ with $F=f$ on the side of $\Om$ and $F=\tilde f\cdot(\tilde z-\conj{z_j})/(ir_j)$ on the side of $\Omt$. At $\zeta\in\partial D_j$ we have $\tilde z=\conj\zeta$ and $\conj\zeta-\conj{z_j}=r_j^2/(\zeta-z_j)$, so the second expression equals $\tilde f(\conj\zeta)/\tau(\zeta)$. Thus $F$ is continuous across $\partial D_j$ if and only if \eqref{eq:glue} holds, and then $F$ is holomorphic by Painlev\'e's theorem.
+
+\begin{lemma}\label{lem:gluing}
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $\cL$ has no nonzero holomorphic sections.
+\item For $p,p_0\in(\Om\cup\Omt)\setminus\{\infty,\tilde\infty\}$ define $\cS(p,p_0)$ by
+\[
+\begin{aligned}
+\cS(z,w)&:=L(z,w)\sqrt{dz}\sqrt{dw}, &\qquad \cS(z,\tilde w)&:=iS(z,w)\sqrt{dz}\sqrt{d\tilde w},\\
+\cS(\tilde z,w)&:=-i\,\conj{S(z,w)}\sqrt{d\tilde z}\sqrt{dw}, &\qquad \cS(\tilde z,\tilde w)&:=\conj{L(z,w)}\sqrt{d\tilde z}\sqrt{d\tilde w}.
+\end{aligned}
+\]
+Then for every $p_0$, $\cS(\cdot,p_0)$ extends to a meromorphic section of $\cL$ on $\Omh$ whose only singularity is a simple pole at $p_0$ of the form $(x-x(p_0))^{-1}\sqrt{dx}\sqrt{dx(p_0)}+O(1)$ in any local coordinate $x$. Moreover $\cS(p,p_0)=-\cS(p_0,p)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Let $f\sqrt{dz}$ on $\Om$ and $\tilde f\sqrt{d\tilde z}$ on $\Omt$ represent a holomorphic section. Holomorphy at $\infty$ in the frame $\sqrt{d\xi}$ means $f(z)=O(1/z)$, and similarly $\tilde f(\tilde z)=O(1/\tilde z)$. Let $G(z):=\conj{\tilde f(\conj z)}$, a holomorphic function on $\Om$ with $G=O(1/z)$. By \eqref{eq:glue}, $G=\conj{f\tau}$ on $\partial E$, so $fG\,d\zeta=|f|^2ds$, and by \eqref{eq:residue}
+\[
+\int_{\partial E}|f|^2ds=\int_{\partial E}fG\,d\zeta=0.
+\]
+Hence $f\equiv0$, and then $\tilde f\equiv0$.
+
+(b) For $p_0=w\in\Om$, \eqref{eq:glue} for the pair $L(\cdot,w)$, $-i\conj{S(\cdot,w)}$ is \eqref{eq:SLbdry}. For $p_0=\tilde w$, \eqref{eq:glue} for the pair $iS(\cdot,w)$, $\conj{L(\cdot,w)}$ is the identity $\conj{L(\zeta,w)}=iS(\zeta,w)\tau(\zeta)$, which is the conjugate of \eqref{eq:SLbdry}. At $\infty$ and $\tilde\infty$ the sections are holomorphic because $S(z,w)$ and $L(z,w)$ are $O(1/z)$. The only pole is the simple pole of $L(\cdot,w)$ at $w$ with residue $1$, respectively of $\conj{L(\cdot,w)}$ at $\tilde w$ in the coordinate $\tilde z$. The antisymmetry follows from $L(z,w)=-L(w,z)$ and $S(z,w)=\conj{S(w,z)}$.
+\end{proof}
+
+In what follows, the points $\infty$ and $\tilde\infty$ occur only as first arguments of $\cS$, i.e., we evaluate the sections $\cS(\cdot,p_0)$, $p_0\in(\Om\cup\Omt)\setminus\{\infty,\tilde\infty\}$, at these points.
+
+We now recall the facts about the Szeg\H{o} kernel of a compact Riemann surface that we need. Let $E(x,y)$ denote the prime form of $\Omh$ (see~\cite[Chapter~II]{Fay73}); it is antisymmetric, vanishes only on the diagonal, where $E(x,y)=(x-y)(dx\,dy)^{-1/2}(1+O((x-y)^2))$, and it is single valued along the cycles $a_j$.
+
+\begin{result}[{Fay~\cite{Fay73}, see also Hejhal~\cite{Hej72}}]\label{res:fay}
+Let $X$ be a compact Riemann surface of genus $g\ge1$ with a canonical homology basis, normalized differentials $\nu$, period matrix $\Pi$ and prime form $E$. Let $\cL'$ be a line bundle with $\cL'\otimes\cL'\cong K_X$ and no nonzero holomorphic sections. Then there is a unique $\delta=[\alpha;\beta]\in\{0,\frac12\}^{2g}$ with $\theta[\delta](0)\ne0$ such that every meromorphic section $\cS'(\cdot,y)$ of $\cL'$ with a single simple pole at $y$ of residue $1$ is given by
+\[
+\cS'(x,y)=S[\delta](x,y):=\frac{\theta[\delta]\big(\int_y^x\nu\big)}{\theta[\delta](0)\,E(x,y)},
+\]
+after an isomorphism $\cL'\cong\cL_\delta$ onto the spin bundle $\cL_\delta$ of $\delta$ is fixed, and where both sides are continued analytically along the same path. Moreover, for every $m\ge1$ and pairwise distinct points $x_1,\dots,x_m,y_1,\dots,y_m$,
+\begin{equation}\label{eq:fay}
+\det\big[S[\delta](x_i,y_j)\big]_{i,j=1}^m=\frac{\theta[\delta]\big(\sum_{i=1}^m\int_{y_i}^{x_i}\nu\big)}{\theta[\delta](0)}\cdot\frac{\prod_{i<j}E(x_i,x_j)E(y_j,y_i)}{\prod_{i,j}E(x_i,y_j)}
+\end{equation}
+\cite[Corollary~2.19]{Fay73}.
+\end{result}
+
+By Lemma~\ref{lem:gluing} and Result~\ref{res:fay} there is a unique $\delta$ with $\cS=S[\delta]$. (The isomorphism $\cL\cong\cL_\delta$ compatible with $\cL\otimes\cL\cong K_{\Omh}$ is unique up to sign, so the induced isomorphism of $\cL\boxtimes\cL$ is canonical and preserves the normalization of the pole.)
+
+\begin{proposition}\label{prop:delta}
+$\delta=\begin{bmatrix}0\\0\end{bmatrix}$, i.e., $\cS(x,y)=\Theta\big(\int_y^x\nu\big)/\big(\Theta(0)E(x,y)\big)$.
+\end{proposition}
+
+\begin{proof}
+\emph{Step 0.} The set of configurations $(z_1,\dots,z_n,r_1,\dots,r_n)$ with admissible radii is connected: shrink all radii, move the centers along a path in the configuration space of $n$ distinct points of $\C$ while keeping the radii smaller than half the minimal distance along the path, and then enlarge the radii. The homology class of $b_j$ does not depend on the choice of $\gamma_j$: if $\gamma_j'$ is another such arc, then $b_j-b_j'=c-\sigma(c)$ for a cycle $c$ in $\conj\Om$, which is homologous in $\conj\Om$ to a combination of the circles $\partial D_k$, and these are fixed by $\sigma$. Along a path of configurations, the double, the classes $a_j,b_j$ of Lemma~\ref{lem:periods}, and the spin bundle $\cL$ (whose transition functions in Section~\ref{ssec:spin} depend continuously on the configuration) deform continuously. The characteristic $\delta$ is determined by the spin structure $\cL$ and the classes $a_j,b_j$, through the quadratic form on $H_1(\Omh,\Z/2)$ associated with $\cL$; this is a discrete topological invariant, so it is locally constant along the path, hence constant. We may therefore assume that $z_1<z_2<\dots<z_n$ are real.
+
+\emph{Step 1: $\alpha=0$.} Let $A:=\infty$ and $\tilde A:=\tilde\infty$, with the coordinates $\xi,\tilde\xi$. For $w\in\Om\setminus\{\infty\}$, Lemma~\ref{lem:qH}(a) and the transition rules give, in the coordinates $(\xi,\tilde\xi)$ at $(A,\tilde A)$ and $(z,\tilde z)$ at $(w,\tilde w)$,
+\begin{equation}\label{eq:U}
+U(w):=\begin{pmatrix}\cS(A,w)&\cS(A,\tilde w)\\\cS(\tilde A,w)&\cS(\tilde A,\tilde w)\end{pmatrix}=\begin{pmatrix}iq(w)&-\conj{H(w)}\\-H(w)&-i\conj{q(w)}\end{pmatrix},\qquad\det U(w)=\Psi_\Om(w).
+\end{equation}
+For instance, $\cS(\tilde A,w)=\lim(-i)\conj{S(z,w)}\cdot(-i\tilde z)=-\conj{\lim zS(z,w)}=-H(w)$. Put
+\[
+\mathbf e(w):=\int_w^A\nu+\int_{\tilde w}^{\tilde A}\nu=2\re\int_w^\infty\nu\in\R^g,
+\]
+where the path from $\tilde w$ to $\tilde A$ is the image under $\sigma$ of the path from $w$ to $A$, and we used $\sigma^*\nu=\conj\nu$. By \eqref{eq:fay} with $m=2$,
+\[
+\Psi_\Om(w)=\frac{\theta[\delta](\mathbf e(w))}{\theta[\delta](0)}\cdot\frac{E(A,\tilde A)E(\tilde w,w)}{E(A,w)E(A,\tilde w)E(\tilde A,w)E(\tilde A,\tilde w)},
+\]
+and the last factor is finite and nonzero. Since $\Psi_\Om>0$ (Lemma~\ref{lem:Psi}), $\theta[\delta](\mathbf e(w))\ne0$ along any path in $\Om$ along which $\mathbf e$ is continued.
+
+Fix $j\le g$. The reflection $c(z)=\conj z$ maps $\Om$ onto itself and each $\Dbar_k$ onto itself, so $\omega_k\circ c=\omega_k$, hence $c^*(\eta_kdz)=-\conj{\eta_kdz}$ and $c^*\nu=-\conj\nu$. Let $w_l,w_r\in\R\setminus E$ be points immediately to the left and right of $\Dbar_j$, and let $\gamma$ be an arc in $\Om\cap\{\im z\ge0\}$ from $w_l$ to $w_r$ passing above $\Dbar_j$ and close to it. Then $c(\gamma)-\gamma$ is a counterclockwise loop around $\Dbar_j$ alone, hence homologous in $\Om$ to $a_j$, and
+\[
+e_j=\int_{a_j}\nu=\int_{c(\gamma)}\nu-\int_\gamma\nu=-2\re\int_\gamma\nu.
+\]
+Continuing $\mathbf e$ along $\gamma$ we get $\mathbf e(w_r)=\mathbf e(w_l)-2\re\int_\gamma\nu=\mathbf e(w_l)+e_j$, hence $\theta[\delta](\mathbf e(w_r))=e^{2\pi i\alpha_j}\theta[\delta](\mathbf e(w_l))$. The function $w\mapsto\theta[\delta](\mathbf e(w))$ is real, continuous and zero-free along $\gamma$, so it has constant sign there. Therefore $e^{2\pi i\alpha_j}=1$, i.e., $\alpha_j=0$.
+
+\emph{Step 2: $\beta=0$.} Now $\alpha=0$, so $\theta[\delta](iy)=\sum_m(-1)^{2m^T\beta}\exp(-\pi m^TTm-2\pi m^Ty)\in\R$ for $y\in\R^g$. Let $w(t)$, $0\le t\le1$, be a path with $w(0)\in\partial D_n$, $w(1)\in\partial D_j$ and $w(t)\in\Om$ for $0<t<1$. Integrating $\nu=\frac{1}{2\pi}P^{-1}(i\,d\omega-d\omega^*)$ from $\tilde w(t)$ to $w(0)$ along $\sigma$ of the path and then back to $w(t)$, the contributions of $d\omega^*$ cancel and
+\[
+\int_{\tilde w(t)}^{w(t)}\nu=\frac{i}{\pi}P^{-1}\boldsymbol\omega(w(t))=iT\boldsymbol\omega(w(t)),\qquad\boldsymbol\omega:=(\omega_1,\dots,\omega_g)^T.
+\]
+By Lemma~\ref{lem:gluing}, $\cS(w,\tilde w)=iS(w,w)\sqrt{dw}\sqrt{d\tilde w}$ with $S(w,w)=\norm{S(\cdot,w)}^2>0$, and $E(w,\tilde w)$ is finite and nonzero for $w\in\Om\setminus\{\infty\}$. By Result~\ref{res:fay} with $m=1$, the real continuous function $t\mapsto\theta[\delta](iT\boldsymbol\omega(w(t)))$ has no zeros on $(0,1)$. At $t=0$ its value is $\theta[\delta](0)\ne0$, and at $t=1$ it is $\theta[\delta](iTe_j)=e^{\pi T_{jj}}(-1)^{2\beta_j}\theta[\delta](0)$. Hence $\beta_j=0$.
+\end{proof}
+
+\begin{remark}\label{rem:genus0}
+If $n=1$, then $\Omh$ is the Riemann sphere, Lemma~\ref{lem:gluing} holds with the same proof, and $\cS(x,y)=(x-y)^{-1}\sqrt{dx}\sqrt{dy}$ in a global coordinate $x$. In this case we put $\Theta:\equiv1$ and $E(x,y):=(x-y)(dx\,dy)^{-1/2}$; then \eqref{eq:fay} is Cauchy's determinant formula $\det[(x_i-y_j)^{-1}]=\prod_{i<j}(x_i-x_j)(y_j-y_i)/\prod_{i,j}(x_i-y_j)$.
+\end{remark}
+
+\section{The kernel \texorpdfstring{$K_w$}{K\_w} and the proof of Theorem~\ref{thm:main}}\label{sec:identity}
+
+\subsection{A holomorphic identity}
+For $w\in\Om\setminus\{\infty\}$ define the meromorphic function on a neighborhood of $\conj\Om$
+\begin{equation}\label{eq:Qw}
+Q_w:=-\big(qF_w'-q'F_w\big)-\big(HG_w'-H'G_w\big)-\frac{\Lambda_w^2}{\Psi_\Om(w)}.
+\end{equation}
+Write $\nu=\boldsymbol\nu(z)\,dz$ on $\Om$ with $\boldsymbol\nu(z)=\frac{1}{2\pi}P^{-1}(\eta_1(z),\dots,\eta_g(z))^T$, and let $\nabla^2\log\Theta$ denote the real Hessian of $x\mapsto\log\Theta(x)$ on $\R^g$ (recall that $\Theta>0$ on $\R^g$ by Lemma~\ref{lem:hessian}).
+
+\begin{proposition}\label{prop:holo}
+For $w\in\Om\setminus\{\infty\}$ and $z\in\conj\Om\setminus\{w,\infty\}$,
+\begin{equation}\label{eq:holo}
+Q_w(z)=\Psi_\Om(w)\,\boldsymbol\nu(z)^T\Big[\nabla^2\log\Theta(\mathbf e(w))-\nabla^2\log\Theta(0)\Big]\boldsymbol\nu(z).
+\end{equation}
+If $n=1$, then $Q_w\equiv0$.
+\end{proposition}
+
+\begin{proof}
+Let $z_1,z_2\in\Om\setminus\{w,\infty\}$ be distinct and consider the $3\times3$ matrix $M_3:=[\cS(x_i,y_k)]$ with $(x_1,x_2,x_3)=(z_1,A,\tilde A)$ and $(y_1,y_2,y_3)=(z_2,w,\tilde w)$, in the coordinates of \eqref{eq:U}. Its lower right $2\times2$ block is $U(w)$; its first row is $\big(L(z_1,z_2),\,L(z_1,w),\,iS(z_1,w)\big)$ and its first column is $\big(L(z_1,z_2),\,iq(z_2),\,-H(z_2)\big)^T$, up to the factors $\sqrt{dz_1}$, $\sqrt{dz_2}$. Since
+\[
+U(w)^{-1}=\frac{1}{\Psi_\Om(w)}\begin{pmatrix}-i\conj{q(w)}&\conj{H(w)}\\H(w)&iq(w)\end{pmatrix},
+\]
+a direct computation of the Schur complement gives
+\begin{equation}\label{eq:schur}
+\cN(z_1,z_2):=\frac{\det M_3}{\det U(w)}=\Big(L(z_1,z_2)-\frac{F_w(z_1)q(z_2)+G_w(z_1)H(z_2)}{\Psi_\Om(w)}\Big)\sqrt{dz_1}\sqrt{dz_2}.
+\end{equation}
+On the other hand, divide \eqref{eq:fay} for $m=3$ by \eqref{eq:fay} for $m=2$ and by
+\[
+\cS(z_1,z_2)=\frac{\Theta\big(\int_{z_2}^{z_1}\nu\big)}{\Theta(0)\,E(z_1,z_2)}
+\]
+(Proposition~\ref{prop:delta}, or Remark~\ref{rem:genus0} if $n=1$). All prime forms not involving $z_1$ or $z_2$ cancel, and so does $E(z_1,z_2)$, which gives
+\begin{equation}\label{eq:ratio}
+\frac{\cN(z_1,z_2)}{\cS(z_1,z_2)}=\frac{h(z_1)}{h(z_2)}\cdot\frac{\Theta\big(\mathbf e(w)+\int_{z_2}^{z_1}\nu\big)\,\Theta(0)}{\Theta(\mathbf e(w))\,\Theta\big(\int_{z_2}^{z_1}\nu\big)},
+\end{equation}
+where $h(z):=E(z,A)E(z,\tilde A)/\big(E(z,w)E(z,\tilde w)\big)$.
+Now fix $z$ and let $z_1=z+\epsilon/2$, $z_2=z-\epsilon/2$ with $\epsilon\to0$. We compare the coefficients of $\epsilon^2$ in the logarithms of both sides of \eqref{eq:ratio}.
+
+Since $L(z_1,z_2)-(z_1-z_2)^{-1}$ is holomorphic and antisymmetric, $L(z+\frac\epsilon2,z-\frac\epsilon2)=\epsilon^{-1}+O(\epsilon)$ and $L(z+\frac\epsilon2,z-\frac\epsilon2)^{-1}=\epsilon+O(\epsilon^3)$. Expanding the numerator in \eqref{eq:schur},
+\[
+\frac{\cN}{\cS}=1-\frac{\Lambda_w(z)}{\Psi_\Om(w)}\,\epsilon-\frac{(qF_w'-q'F_w)+(HG_w'-H'G_w)}{2\Psi_\Om(w)}\,\epsilon^2+O(\epsilon^3),
+\]
+where all functions are evaluated at $z$. Since $\log(1-a\epsilon-b\epsilon^2)=-a\epsilon-(b+\frac12a^2)\epsilon^2+O(\epsilon^3)$, the coefficient of $\epsilon^2$ in $\log(\cN/\cS)$ is $Q_w(z)/(2\Psi_\Om(w))$.
+
+On the right side of \eqref{eq:ratio}, $\log h(z+\frac\epsilon2)-\log h(z-\frac\epsilon2)$ is odd in $\epsilon$, and $\int_{z-\epsilon/2}^{z+\epsilon/2}\nu=\boldsymbol\nu(z)\epsilon+O(\epsilon^3)$. Since $\Theta$ is even, $\nabla\log\Theta(0)=0$, and Taylor's formula shows that the coefficient of $\epsilon^2$ is $\frac12\boldsymbol\nu(z)^T[\nabla^2\log\Theta(\mathbf e(w))-\nabla^2\log\Theta(0)]\boldsymbol\nu(z)$; here we used that $\Theta(x+y)$, for real $x$ and complex $y$, is the holomorphic extension in $y$ of its restriction to real $y$, so that the complex second derivatives are given by the real Hessian. Comparing the two coefficients proves \eqref{eq:holo} for $z\in\Om\setminus\{w,\infty\}$. Both sides are real-analytic on a neighborhood of $\conj\Om\setminus\{w\}$ (Proposition~\ref{prop:kernels}(d) and the reflection principle for $\omega_k$), so \eqref{eq:holo} extends to $\partial E$. If $n=1$ the theta factors are absent and $Q_w\equiv0$.
+\end{proof}
+
+\subsection{The Hessian of \texorpdfstring{$\log\Theta$}{log Theta} and discrete Gaussians}
+
+For $x\in\R^g$ let $\mu_x$ be the probability measure on $\Z^g$ with
+\[
+\mu_x(\{m\})\propto\exp\big(-\pi^2(m+x)^TP(m+x)\big),
+\]
+and let $\Cov_{\mu_x}$ be its covariance matrix. Since $\mu_{x+k}$ is a translate of $\mu_x$ for $k\in\Z^g$, $\Cov_{\mu_x}$ depends only on $x$ modulo $\Z^g$. We define
+\begin{equation}\label{eq:Gamma}
+\Gamma(w):=\Cov_{\mu_{\mathbf e(w)}}-\Cov_{\mu_0}.
+\end{equation}
+This is well defined: $\mathbf e(w)$ is defined modulo $2\Z^g$, because every closed curve in $\Om$ is homologous to an integral combination of $a_1,\dots,a_g$ and $\int_{a_j}\nu=e_j$.
+
+\begin{lemma}\label{lem:hessian}
+For $x\in\R^g$,
+\[
+\Theta(x)=(\det T)^{-1/2}\sum_{m\in\Z^g}\exp\big(-\pi^2(m+x)^TP(m+x)\big)>0
+\]
+and
+\[
+\nabla^2\log\Theta(x)=-2\pi^2P+4\pi^4P\,\Cov_{\mu_x}P.
+\]
+\end{lemma}
+
+\begin{proof}
+The first identity is the Poisson summation formula, since $T^{-1}=\pi P$. Differentiating $\log\sum_m\exp(-\pi(m+x)^T(\pi P)(m+x))$ twice gives the second.
+\end{proof}
+
+\begin{result}[{Regev--Stephens-Davidowitz~\cite[Theorem~2.1]{RSD17}}]\label{res:RSD}
+Let $\mathbb{L}\subset\R^g$ be a lattice and $\rho(Y):=\sum_{y\in Y}e^{-\pi\norm y^2}$ for $Y\subset\R^g$. Then for all $x,y\in\R^g$,
+\[
+\rho(\mathbb{L}+x)^2\rho(\mathbb{L}+y)^2\le\rho(\mathbb{L})^2\rho(\mathbb{L}+x+y)\rho(\mathbb{L}+x-y).
+\]
+\end{result}
+
+\begin{lemma}\label{lem:cov}
+For every $x\in\R^g$, $\Cov_{\mu_x}-\Cov_{\mu_0}$ is positive semidefinite. In particular $\Gamma(w)$ is positive semidefinite for every $w\in\Om\setminus\{\infty\}$.
+\end{lemma}
+
+This is \cite[Corollary~3.2]{RSD17}; for the reader's convenience we derive it from Result~\ref{res:RSD}.
+
+\begin{proof}
+Let $\mathbb{L}:=(\pi P)^{1/2}\Z^g$ and $\psi(y):=\log\rho(\mathbb{L}+y)$, a smooth even function. By Result~\ref{res:RSD}, $2\psi(x)+2\psi(y)\le2\psi(0)+\psi(x+y)+\psi(x-y)$. Taking $y=t\mathbf w$, dividing by $t^2$ and letting $t\to0$ gives $\mathbf w^T\nabla^2\psi(x)\mathbf w\ge\mathbf w^T\nabla^2\psi(0)\mathbf w$, since $\nabla\psi(0)=0$. As $\rho(\mathbb{L}+(\pi P)^{1/2}x)=\sum_m\exp(-\pi^2(m+x)^TP(m+x))$, Lemma~\ref{lem:hessian} and the chain rule turn this into $\Cov_{\mu_x}\succeq\Cov_{\mu_0}$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:main}}
+
+We now prove the following precise form of the identity in Theorem~\ref{thm:main}.
+
+\begin{theorem}\label{thm:identity}
+Let $w\in\Om\setminus\{\infty\}$ and $\mathbf v(\zeta):=(\partial_n\omega_1(\zeta),\dots,\partial_n\omega_g(\zeta))^T$ for $\zeta\in\partial E$. Then
+\[
+K_w(\zeta)=\frac{\big(\Lambda_w(\zeta)\tau(\zeta)\big)^2}{\Psi_\Om(w)}+\pi^2\,\Psi_\Om(w)\,\mathbf v(\zeta)^T\Gamma(w)\mathbf v(\zeta),\qquad\zeta\in\partial E,
+\]
+where the second term is absent if $n=1$. Since $\Lambda_w\tau$ is real, $(\Lambda_w\tau)^2=|\Lambda_w|^2$, and $K_w\ge0$.
+\end{theorem}
+
+\begin{proof}
+Multiply \eqref{eq:Qw} by $\tau^2$ and use \eqref{eq:Kw2}: $K_w=Q_w\tau^2+(\Lambda_w\tau)^2/\Psi_\Om(w)$ on $\partial E$. By \eqref{eq:eta-bdry}, $\boldsymbol\nu(\zeta)\tau(\zeta)=-\frac{1}{2\pi}P^{-1}\mathbf v(\zeta)$. Hence, by Proposition~\ref{prop:holo} and Lemma~\ref{lem:hessian},
+\[
+Q_w\tau^2=\Psi_\Om(w)\cdot\frac{1}{4\pi^2}\mathbf v^TP^{-1}\big(4\pi^4P\,\Gamma(w)\,P\big)P^{-1}\mathbf v=\pi^2\Psi_\Om(w)\,\mathbf v^T\Gamma(w)\mathbf v.
+\]
+The reality of $\Lambda_w\tau$ is Corollary~\ref{cor:Psidot}(b), and $K_w\ge0$ follows from Lemma~\ref{lem:cov} and $\Psi_\Om(w)>0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+The function $K_w$ is real-analytic on $\partial E$ by Proposition~\ref{prop:kernels}(d). The derivative formula is Corollary~\ref{cor:Psidot}(a), and the identity \eqref{eq:main-identity} and the inequality $K_w\ge0$ are Theorem~\ref{thm:identity}.
+\end{proof}
+
+\begin{example}\label{ex:disk}
+Let $\Om=\Chat\setminus\Dbar(0,1)$. Then $q\equiv1$, $H(z)=1/z$, $S(z,w)=1/(z\conj w-1)$, $L(z,w)=1/(z-w)$, $\Psi_\Om(w)=1-|w|^{-2}$, and Theorem~\ref{thm:identity} gives
+\[
+K_w(\zeta)=\frac{|\Lambda_w(\zeta)|^2}{\Psi_\Om(w)}=\frac{4(|w|^2-1)\big(\im(w\conj\zeta)\big)^2}{|w|^2|w-\zeta|^4},\qquad|\zeta|=1.
+\]
+One checks that $\frac{1}{2\pi}\int_{|\zeta|=1}K_w\,ds=2/|w|^2=-\frac{\partial}{\partial r}(1-r^2|w|^{-2})|_{r=1}$, in accordance with Corollary~\ref{cor:Psidot}(a).
+\end{example}
+
+\section{Proofs of Theorems~\ref{thm:submod} and~\ref{thm:subadd} and Corollary~\ref{cor:mono}}\label{sec:proofs}
+
+\begin{proof}[Proof of Corollary~\ref{cor:mono}(a)]
+It suffices to increase one radius at a time. If only $r_j$ increases, from $r_j$ to $r_j'$, then for $w\in\Om_{r'}$ the function $t\mapsto\Psi(w)$, for radii $r+(t-r_j)e_j$ with $t\in[r_j,r_j']$, is differentiable with nonpositive derivative by Theorem~\ref{thm:main}.
+\end{proof}
+
+The following local criterion for submodularity is elementary.
+
+\begin{lemma}\label{lem:local}
+Let $\mathcal F$ be a real function on the subsets of $\{1,\dots,N\}$ such that
+\begin{equation}\label{eq:local}
+\mathcal F(J\cup\{i,j\})-\mathcal F(J\cup\{i\})-\mathcal F(J\cup\{j\})+\mathcal F(J)\le0
+\end{equation}
+whenever $i\ne j$ and $i,j\notin J$. Then $\mathcal F(A\cup B)+\mathcal F(A\cap B)\le\mathcal F(A)+\mathcal F(B)$ for all $A,B$.
+\end{lemma}
+
+\begin{proof}
+Write $A\setminus B=\{a_1,\dots,a_p\}$, $B\setminus A=\{b_1,\dots,b_m\}$ and $\phi(x,y):=\mathcal F\big((A\cap B)\cup\{a_1,\dots,a_x\}\cup\{b_1,\dots,b_y\}\big)$. By \eqref{eq:local}, $\phi(x+1,y+1)-\phi(x+1,y)-\phi(x,y+1)+\phi(x,y)\le0$ for $0\le x<p$, $0\le y<m$. Summing over $x$ and $y$ gives $\phi(p,m)-\phi(p,0)-\phi(0,m)+\phi(0,0)\le0$, which is the claim.
+\end{proof}
+
+\begin{proposition}\label{prop:square}
+Let $\Dbar(z_1,\rho_1),\dots,\Dbar(z_N,\rho_N)$ be pairwise disjoint closed disks, let $i\ne j$ and $J\subset\{1,\dots,N\}\setminus\{i,j\}$, and put $K_J:=\bigcup_{k\in J}\Dbar(z_k,\rho_k)$. For $(s,t)\in[0,\rho_i]\times[0,\rho_j]$ let
+\[
+\mathcal G(s,t):=\gamma\big(K_J\cup\Dbar(z_i,s)\cup\Dbar(z_j,t)\big),\qquad\text{where }\Dbar(z,0):=\emptyset.
+\]
+Then:
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $\mathcal G$ is continuous on $[0,\rho_i]\times[0,\rho_j]$;
+\item for $s,t>0$, $\partial_t\mathcal G(s,t)$ exists, is continuous, and is nonincreasing in $s$;
+\item $\mathcal G(\rho_i,\rho_j)-\mathcal G(\rho_i,0)-\mathcal G(0,\rho_j)+\mathcal G(0,0)\le0$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) For $s,t>0$ the set $K_J\cup\Dbar(z_i,s)\cup\Dbar(z_j,t)$ is the complement of a circle domain, and $\mathcal G$ is real-analytic there by Lemma~\ref{lem:qH}(d) and Proposition~\ref{prop:kernels}(d). Let $\delta_i:=\dist(z_i,K_J\cup\Dbar(z_j,\rho_j))>\rho_i$ and $C:=\gamma\big(\bigcup_{k=1}^N\Dbar(z_k,\rho_k)\big)$. By Lemma~\ref{lem:smalldisk} with $X=K_J\cup\Dbar(z_j,t)$, for $0<2s<\delta_i$,
+\[
+0\le \mathcal G(s,t)-\mathcal G(0,t)\le\frac{2s}{\delta_i-2s}\,C+2s,
+\]
+uniformly in $t\in[0,\rho_j]$; the same holds with the roles of $s$ and $t$ exchanged. Together with the continuity of $\mathcal G$ on $(0,\rho_i]\times(0,\rho_j]$ and of $\mathcal G(0,\cdot)$, $\mathcal G(\cdot,0)$ on $[0,\rho_j]$, $[0,\rho_i]$ (which follows in the same way), this gives (a).
+
+(b) Let $s,t>0$ and let $\Psi_{s,t}$ be the function $\Psi$ of the circle domain $\Om_{s,t}:=\Chat\setminus\big(K_J\cup\Dbar(z_i,s)\cup\Dbar(z_j,t)\big)$. By Corollary~\ref{cor:hadamard},
+\[
+\partial_t\mathcal G(s,t)=\frac{1}{4\pi}\int_{\partial D(z_j,t)}\partial_n\Psi_{s,t}\,ds,
+\]
+which is continuous in $(s,t)$ by Proposition~\ref{prop:kernels}(d). Let $0<s<s'\le\rho_i$. By Corollary~\ref{cor:mono}(a), $\Psi_{s',t}\le\Psi_{s,t}$ on $\Om_{s',t}$. Both functions vanish on $\partial D(z_j,t)$ and are $C^1$ up to it, so $\partial_n\Psi_{s',t}\le\partial_n\Psi_{s,t}$ on $\partial D(z_j,t)$. Hence $\partial_t\mathcal G(s',t)\le\partial_t\mathcal G(s,t)$.
+
+(c) For $0<\epsilon<\rho_i$ and $0<\epsilon'<\rho_j$, by (b),
+\[
+\mathcal G(\rho_i,\rho_j)-\mathcal G(\rho_i,\epsilon')-\mathcal G(\epsilon,\rho_j)+\mathcal G(\epsilon,\epsilon')=\int_{\epsilon'}^{\rho_j}\big(\partial_t\mathcal G(\rho_i,t)-\partial_t\mathcal G(\epsilon,t)\big)dt\le0.
+\]
+Letting $\epsilon,\epsilon'\to0$ and using (a) proves (c).
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:mono}(b)]
+This is Proposition~\ref{prop:square}(b), applied to the disks $\Dbar(z_k,r_k)$ with $J=\{1,\dots,n\}\setminus\{i,j\}$; the inequality for the mixed derivative follows since $\gamma(E_r)$ is real-analytic in $r$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:submod}]
+Let $\mathcal F(T):=\gamma(K_T)$. For $i\ne j$ and $J\not\ni i,j$, Proposition~\ref{prop:square}(c), applied with the radii $\rho_k$ of the given disks, is exactly \eqref{eq:local}, since $\mathcal G(\rho_i,\rho_j)=\mathcal F(J\cup\{i,j\})$, $\mathcal G(\rho_i,0)=\mathcal F(J\cup\{i\})$, $\mathcal G(0,\rho_j)=\mathcal F(J\cup\{j\})$ and $\mathcal G(0,0)=\mathcal F(J)$. Lemma~\ref{lem:local} completes the proof.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:subadd}]
+Let $E$ and $F$ be disjoint compact sets that are finite unions of disjoint closed disks, all with the same radius. Then the disks of $E$ and of $F$ together form a finite family of pairwise disjoint closed disks, and Theorem~\ref{thm:submod}, with $A$ and $B$ the index sets of the disks of $E$ and of $F$ (so that $A\cap B=\emptyset$), gives $\gamma(E\cup F)\le\gamma(E)+\gamma(F)$. By Result~\ref{res:YR}, $\gamma(E\cup F)\le\gamma(E)+\gamma(F)$ for all compact sets $E,F\subset\C$. The statement for $m$ sets follows by induction on $m$.
+\end{proof}
+
+\section*{Declarations}
+\noindent\textbf{Conflict of interest.} The author declares that there is no conflict of interest.
+
+\noindent\textbf{Data availability.} No data were generated or analyzed in this study.
+
+\noindent\textbf{AI Declaration.} The author used Astra (initial) and Gemini (final) models to solve this problem and used Opus 5.5 for writing.
+
+\begin{thebibliography}{99}
+
+\bibitem{Ahl47} L.~V.~Ahlfors, \emph{Bounded analytic functions}, Duke Math. J. \textbf{14} (1947), 1--11.
+
+\bibitem{BC96} J.~A.~Ball and K.~F.~Clancey, \emph{Reproducing kernels for Hardy spaces on multiply connected domains}, Integral Equations Operator Theory \textbf{25} (1996), no.~1, 35--57. \url{https://doi.org/10.1007/BF01192041}
+
+\bibitem{Bel92} S.~R.~Bell, \emph{The Cauchy Transform, Potential Theory, and Conformal Mapping}, CRC Press, Boca Raton, FL, 1992.
+
+\bibitem{Fay73} J.~D.~Fay, \emph{Theta Functions on Riemann Surfaces}, Lecture Notes in Mathematics, Vol.~352, Springer-Verlag, Berlin--New York, 1973.
+
+\bibitem{Gar49} P.~R.~Garabedian, \emph{Schwarz's lemma and the Szeg\H{o} kernel function}, Trans. Amer. Math. Soc. \textbf{67} (1949), 1--35. \url{https://doi.org/10.1090/S0002-9947-1949-0032747-8}
+
+\bibitem{Hej72} D.~A.~Hejhal, \emph{Theta Functions, Kernel Functions, and Abelian Integrals}, Mem. Amer. Math. Soc., No.~129, American Mathematical Society, Providence, RI, 1972.
+
+\bibitem{Mel95} M.~S.~Mel'nikov, \emph{Analytic capacity: discrete approach and curvature of measure}, Sb. Math. \textbf{186} (1995), no.~6, 827--846. \url{https://doi.org/10.1070/SM1995v186n06ABEH000045}
+
+\bibitem{NGV24} M.~M.~S.~Nasser, C.~C.~Green and M.~Vuorinen, \emph{Fast computation of analytic capacity}, Comput. Methods Funct. Theory (2024). \url{https://doi.org/10.1007/s40315-024-00547-2}
+
+\bibitem{RSD17} O.~Regev and N.~Stephens-Davidowitz, \emph{An inequality for Gaussians on lattices}, SIAM J. Discrete Math. \textbf{31} (2017), no.~2. \url{https://doi.org/10.1137/15M1052226}
+
+\bibitem{Sch46} M.~Schiffer, \emph{Hadamard's formula and variation of domain-functions}, Amer. J. Math. \textbf{68} (1946), 417--448.
+
+\bibitem{Sch54} M.~Schiffer, \emph{Variation of domain functionals}, Bull. Amer. Math. Soc. \textbf{60} (1954), 303--328. \url{https://doi.org/10.1090/S0002-9904-1954-09815-4}
+
+\bibitem{Smi74} E.~P.~Smith, \emph{The Garabedian function of an arbitrary compact set}, Pacific J. Math. \textbf{51} (1974), no.~1, 289--300. \url{https://doi.org/10.2140/pjm.1974.51.289}
+
+\bibitem{Sui84} N.~Suita, \emph{On subadditivity of analytic capacity for two continua}, Kodai Math. J. \textbf{7} (1984), no.~1, 73--75.
+
+\bibitem{Tol03} X.~Tolsa, \emph{Painlev\'e's problem and the semiadditivity of analytic capacity}, Acta Math. \textbf{190} (2003), no.~1, 105--149.
+
+\bibitem{Vit67} A.~G.~Vitushkin, \emph{The analytic capacity of sets in problems of approximation theory}, Russian Math. Surveys \textbf{22} (1967), no.~6, 139--200.
+
+\bibitem{Yam99} A.~Yamada, \emph{Positive differentials, theta functions and Hardy $H^2$ kernels}, Proc. Amer. Math. Soc. \textbf{127} (1999), no.~5, 1399--1408.
+
+\bibitem{YR13} M.~Younsi and T.~Ransford, \emph{Computation of analytic capacity and applications to the subadditivity problem}, Comput. Methods Funct. Theory \textbf{13} (2013), no.~3, 337--382. \url{https://doi.org/10.1007/s40315-013-0026-y}
+
+\end{thebibliography}
+
+\end{document}
