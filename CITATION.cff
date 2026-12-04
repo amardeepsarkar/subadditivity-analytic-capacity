@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this Lean 4 formalization or accompanying manuscript, please cite it as below."
+type: software
+title: "AnalyticCapacitySubadditivity: Axiom-Free Lean 4 Formalization of Subadditivity of Analytic Capacity"
+authors:
+  - family-names: "Sarkar"
+    given-names: "Amar Deep"
+    affiliation: "School of Basic Sciences, Indian Institute of Technology Bhubaneswar"
+    email: "amar@iitbbs.ac.in"
+version: "1.0.0"
+date-released: "2026-12-04"
+license: "Apache-2.0"
+repository-code: "https://github.com/amardeepsarkar/subadditivity-analytic-capacity"
+keywords:
+  - analytic capacity
+  - subadditivity
+  - submodularity
+  - Szego kernel
+  - Garabedian kernel
+  - Schottky double
+  - Fay trisecant identity
+  - Lean 4
+  - Mathlib

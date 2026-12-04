@@ -1,3 +1,12 @@
+# Lean 4 / Lake build artifacts
+/.lake/
+/build/
+*.olean
+*.ilean
+*.trace
+*.hash
+*.c.o
+
 # LaTeX build artifacts
 *.aux
 *.bbl
@@ -18,6 +27,8 @@
 *.vrb
 *.xdv
 
-# OS / editor files
+# Python / OS / editor files
+__pycache__/
+*.pyc
 .DS_Store
 Thumbs.db

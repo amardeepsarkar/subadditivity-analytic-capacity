@@ -31,6 +31,7 @@
 \newcommand{\cB}{\mathcal{B}}
 \newcommand{\cN}{\mathcal{N}}
 \newcommand{\cL}{\mathcal{L}}
+\newcommand{\cE}{\mathcal{E}}
 \newcommand{\ip}[2]{\langle #1,#2\rangle}
 \newcommand{\norm}[1]{\lVert #1\rVert}
 \newcommand{\re}{\operatorname{Re}}
@@ -154,7 +155,7 @@ Fix pairwise distinct centers $z_1,\dots,z_n\in\C$, and for admissible radii $r=
 \end{corollary}
 
 \begin{remark}\label{rem:smith}
-By \eqref{eq:smith}, Corollary~\ref{cor:mono}(a) says that the rate at which $\gamma$ increases when a small disk centered at $w$ is added decreases as the disks of $E$ are enlarged. Moreover, combining \eqref{eq:smith} with Theorem~\ref{thm:subadd} and $\gamma(\Dbar(\zeta,\varepsilon))=\varepsilon$ gives $\Psi_\Om\le1$ on $\Om$ for every circle domain $\Om$.
+By \eqref{eq:smith}, Corollary~\ref{cor:mono}(a) says that the rate at which $\gamma$ increases when a small disk centered at $w$ is added decreases as the disks of $E$ are enlarged. Moreover, combining \eqref{eq:smith} with Theorem~\ref{thm:subadd} and $\gamma(\Dbar(\zeta,\varepsilon))=\varepsilon$ gives $\Psi_\Om\le1$ on $\Om$ for every circle domain $\Om$. Zhong~\cite[Theorem~A]{Zho26} has recently proved, by other means, Smith's slope bound: for every compact set $E$, the first-order rate of increase of $\gamma$ when a small disk is adjoined, as in \eqref{eq:smith}, is at most $1$ at every finite point of the unbounded component of $\Chat\setminus E$; for circle domains this is $\Psi_\Om\le1$. He also showed that this bound is equivalent to $\gamma(E\cup\Dbar)\le\gamma(E)+\gamma(\Dbar)$ for all compact sets $E$ and closed disks $\Dbar$~\cite[Theorem~B]{Zho26}.
 \end{remark}
 
 \begin{remark}\label{rem:earlier}
@@ -526,7 +527,7 @@ form the basis of holomorphic differentials normalized by $\int_{a_j}\nu_k=\delt
 \end{lemma}
 
 \begin{proof}
-The first identity follows from \eqref{eq:eta-bdry}. On $\Om$, $\eta_kdz=i\,d\omega_k-d\omega_k^*$, where $\omega_k^*$ is a local harmonic conjugate. Along $\gamma_j$ this gives $\int_{\gamma_j}\eta_kdz=i\delta_{jk}-\Delta_{\gamma_j}\omega_k^*$, and since $\sigma^*(\eta_kdz)=\conj{\eta_kdz}$, $\int_{\sigma(\gamma_j)}\eta_kdz=-i\delta_{jk}-\Delta_{\gamma_j}\omega_k^*$. Subtracting gives the second identity. The curves $a_j$ and $b_k$ meet only for $j=k$, transversally at one point, the $a_j$ are pairwise disjoint and so are the $b_j$. Since each $b_j$ crosses $a_j$ from the side of $\Om$ to the side of $\Omt$, and all $a_j$ are oriented with $\Om$ on the right, the intersection numbers are $a_j\cdot b_k=\epsilon\delta_{jk}$, $a_j\cdot a_k=b_j\cdot b_k=0$ for a sign $\epsilon$ independent of $j$, and $(a;\epsilon b)$ is a canonical basis. Its period matrix is $\epsilon iT$, whose imaginary part must be positive definite by Riemann's bilinear relations; since $T$ is positive definite, $\epsilon=1$.
+The first identity follows from \eqref{eq:eta-bdry}. On $\Om$, $\eta_kdz=i\,d\omega_k-d\omega_k^*$, where $\omega_k^*$ is a local harmonic conjugate. Along $\gamma_j$ this gives $\int_{\gamma_j}\eta_kdz=i\delta_{jk}-\Delta_{\gamma_j}\omega_k^*$, and since $\sigma^*(\eta_kdz)=\conj{\eta_kdz}$, $\int_{\sigma(\gamma_j)}\eta_kdz=-i\delta_{jk}-\Delta_{\gamma_j}\omega_k^*$. Subtracting gives the second identity. The curves $a_j$ and $b_k$ meet only for $j=k$, transversally at one point, the $a_j$ are pairwise disjoint and so are the $b_j$. Since each $b_j$ crosses $a_j$ from the side of $\Om$ to the side of $\Omt$, and all $a_j$ are oriented with $\Om$ on the right, the intersection numbers are $a_j\cdot b_k=\iota\delta_{jk}$, $a_j\cdot a_k=b_j\cdot b_k=0$ for a sign $\iota\in\{1,-1\}$ independent of $j$, and $(a;\iota b)$ is a canonical basis. Its period matrix is $\iota iT$, whose imaginary part must be positive definite by Riemann's bilinear relations; since $T$ is positive definite, $\iota=1$.
 \end{proof}
 
 For $x\in\C^g$ and $\alpha,\beta\in\{0,\frac12\}^g$ we write
@@ -573,28 +574,30 @@ Hence $f\equiv0$, and then $\tilde f\equiv0$.
 
 In what follows, the points $\infty$ and $\tilde\infty$ occur only as first arguments of $\cS$, i.e., we evaluate the sections $\cS(\cdot,p_0)$, $p_0\in(\Om\cup\Omt)\setminus\{\infty,\tilde\infty\}$, at these points.
 
-We now recall the facts about the Szeg\H{o} kernel of a compact Riemann surface that we need. Let $E(x,y)$ denote the prime form of $\Omh$ (see~\cite[Chapter~II]{Fay73}); it is antisymmetric, vanishes only on the diagonal, where $E(x,y)=(x-y)(dx\,dy)^{-1/2}(1+O((x-y)^2))$, and it is single valued along the cycles $a_j$.
+We now recall the facts about the Szeg\H{o} kernel of a compact Riemann surface that we need. Let $\cE(x,y)$ denote the prime form of $\Omh$ (see~\cite[Chapter~II]{Fay73}); it is antisymmetric and vanishes only on the diagonal, and we normalize it by $\cE(x,y)=(x-y)(dx\,dy)^{-1/2}(1+O((x-y)^2))$ near the diagonal. Conventions for the sign of the prime form differ in the literature; with this normalization $S[\delta]$ below has residue $1$, and replacing $\cE$ by $-\cE$ multiplies both sides of \eqref{eq:fay} by $(-1)^m$, so \eqref{eq:fay} holds as stated.
 
 \begin{result}[{Fay~\cite{Fay73}, see also Hejhal~\cite{Hej72}}]\label{res:fay}
-Let $X$ be a compact Riemann surface of genus $g\ge1$ with a canonical homology basis, normalized differentials $\nu$, period matrix $\Pi$ and prime form $E$. Let $\cL'$ be a line bundle with $\cL'\otimes\cL'\cong K_X$ and no nonzero holomorphic sections. Then there is a unique $\delta=[\alpha;\beta]\in\{0,\frac12\}^{2g}$ with $\theta[\delta](0)\ne0$ such that every meromorphic section $\cS'(\cdot,y)$ of $\cL'$ with a single simple pole at $y$ of residue $1$ is given by
+Let $X$ be a compact Riemann surface of genus $g\ge1$ with a canonical homology basis, normalized differentials $\nu$, period matrix $\Pi$ and prime form $\cE$. Let $\cL'$ be a line bundle with $\cL'\otimes\cL'\cong K_X$ and no nonzero holomorphic sections. Then there is a unique $\delta=[\alpha;\beta]\in\{0,\frac12\}^{2g}$ with $\theta[\delta](0)\ne0$ such that every meromorphic section $\cS'(\cdot,y)$ of $\cL'$ with a single simple pole at $y$ of residue $1$ is given by
 \[
-\cS'(x,y)=S[\delta](x,y):=\frac{\theta[\delta]\big(\int_y^x\nu\big)}{\theta[\delta](0)\,E(x,y)},
+\cS'(x,y)=S[\delta](x,y):=\frac{\theta[\delta]\big(\int_y^x\nu\big)}{\theta[\delta](0)\,\cE(x,y)},
 \]
 after an isomorphism $\cL'\cong\cL_\delta$ onto the spin bundle $\cL_\delta$ of $\delta$ is fixed, and where both sides are continued analytically along the same path. Moreover, for every $m\ge1$ and pairwise distinct points $x_1,\dots,x_m,y_1,\dots,y_m$,
 \begin{equation}\label{eq:fay}
-\det\big[S[\delta](x_i,y_j)\big]_{i,j=1}^m=\frac{\theta[\delta]\big(\sum_{i=1}^m\int_{y_i}^{x_i}\nu\big)}{\theta[\delta](0)}\cdot\frac{\prod_{i<j}E(x_i,x_j)E(y_j,y_i)}{\prod_{i,j}E(x_i,y_j)}
+\det\big[S[\delta](x_i,y_j)\big]_{i,j=1}^m=\frac{\theta[\delta]\big(\sum_{i=1}^m\int_{y_i}^{x_i}\nu\big)}{\theta[\delta](0)}\cdot\frac{\prod_{i<j}\cE(x_i,x_j)\cE(y_j,y_i)}{\prod_{i,j}\cE(x_i,y_j)}
 \end{equation}
 \cite[Corollary~2.19]{Fay73}.
 \end{result}
 
+The facts that a spin bundle without nonzero holomorphic sections is $\cL_\delta$ for an even $\delta$ with $\theta[\delta](0)\ne0$, and the formula for $S[\delta]$, are in~\cite[Chapter~II]{Fay73}; see also~\cite{Hej72}. Fay's Corollary~2.19 is stated for $\theta(e+\cdot)$ with $\theta(e)\ne0$; taking $e=\Pi\alpha+\beta$, the exponential factors relating $\theta(e+x)$ and $\theta[\delta](x)$ cancel in the determinant, which gives \eqref{eq:fay}.
+
 By Lemma~\ref{lem:gluing} and Result~\ref{res:fay} there is a unique $\delta$ with $\cS=S[\delta]$. (The isomorphism $\cL\cong\cL_\delta$ compatible with $\cL\otimes\cL\cong K_{\Omh}$ is unique up to sign, so the induced isomorphism of $\cL\boxtimes\cL$ is canonical and preserves the normalization of the pole.)
 
 \begin{proposition}\label{prop:delta}
-$\delta=\begin{bmatrix}0\\0\end{bmatrix}$, i.e., $\cS(x,y)=\Theta\big(\int_y^x\nu\big)/\big(\Theta(0)E(x,y)\big)$.
+$\delta=\begin{bmatrix}0\\0\end{bmatrix}$, i.e., $\cS(x,y)=\Theta\big(\int_y^x\nu\big)/\big(\Theta(0)\cE(x,y)\big)$.
 \end{proposition}
 
 \begin{proof}
-\emph{Step 0.} The set of configurations $(z_1,\dots,z_n,r_1,\dots,r_n)$ with admissible radii is connected: shrink all radii, move the centers along a path in the configuration space of $n$ distinct points of $\C$ while keeping the radii smaller than half the minimal distance along the path, and then enlarge the radii. The homology class of $b_j$ does not depend on the choice of $\gamma_j$: if $\gamma_j'$ is another such arc, then $b_j-b_j'=c-\sigma(c)$ for a cycle $c$ in $\conj\Om$, which is homologous in $\conj\Om$ to a combination of the circles $\partial D_k$, and these are fixed by $\sigma$. Along a path of configurations, the double, the classes $a_j,b_j$ of Lemma~\ref{lem:periods}, and the spin bundle $\cL$ (whose transition functions in Section~\ref{ssec:spin} depend continuously on the configuration) deform continuously. The characteristic $\delta$ is determined by the spin structure $\cL$ and the classes $a_j,b_j$, through the quadratic form on $H_1(\Omh,\Z/2)$ associated with $\cL$; this is a discrete topological invariant, so it is locally constant along the path, hence constant. We may therefore assume that $z_1<z_2<\dots<z_n$ are real.
+\emph{Step 0.} The set of configurations $(z_1,\dots,z_n,r_1,\dots,r_n)$ with admissible radii is connected: shrink all radii, move the centers along a path in the configuration space of $n$ distinct points of $\C$ while keeping the radii smaller than half the minimal distance along the path, and then enlarge the radii. The homology class of $b_j$ does not depend on the choice of $\gamma_j$: if $\gamma_j'$ is another such arc, then $b_j-b_j'=c-\sigma(c)$ for a cycle $c$ in $\conj\Om$, which is homologous in $\conj\Om$ to a combination of the circles $\partial D_k$, and these are fixed by $\sigma$. Over the configuration space the doubles $\Omh$ form a locally topologically trivial family; under a local trivialization the classes $a_j,b_j$ of Lemma~\ref{lem:periods} are transported, and $\cL$, whose transition functions in Section~\ref{ssec:spin} depend continuously on the configuration, defines a locally constant topological spin structure. Spin structures on $\Omh$ correspond to quadratic forms on $H_1(\Omh,\Z/2)$ refining the intersection form (Atiyah~\cite{Ati71}, Johnson~\cite{Joh80}), and the characteristic $\delta$ of $\cL$ is determined by the values in $\Z/2$ of the quadratic form of $\cL$ on $a_j,b_j$. Hence $\delta$ is locally constant, so it is constant along the path. We may therefore assume that $z_1<z_2<\dots<z_n$ are real.
 
 \emph{Step 1: $\alpha=0$.} Let $A:=\infty$ and $\tilde A:=\tilde\infty$, with the coordinates $\xi,\tilde\xi$. For $w\in\Om\setminus\{\infty\}$, Lemma~\ref{lem:qH}(a) and the transition rules give, in the coordinates $(\xi,\tilde\xi)$ at $(A,\tilde A)$ and $(z,\tilde z)$ at $(w,\tilde w)$,
 \begin{equation}\label{eq:U}
@@ -606,7 +609,7 @@ For instance, $\cS(\tilde A,w)=\lim(-i)\conj{S(z,w)}\cdot(-i\tilde z)=-\conj{\li
 \]
 where the path from $\tilde w$ to $\tilde A$ is the image under $\sigma$ of the path from $w$ to $A$, and we used $\sigma^*\nu=\conj\nu$. By \eqref{eq:fay} with $m=2$,
 \[
-\Psi_\Om(w)=\frac{\theta[\delta](\mathbf e(w))}{\theta[\delta](0)}\cdot\frac{E(A,\tilde A)E(\tilde w,w)}{E(A,w)E(A,\tilde w)E(\tilde A,w)E(\tilde A,\tilde w)},
+\Psi_\Om(w)=\frac{\theta[\delta](\mathbf e(w))}{\theta[\delta](0)}\cdot\frac{\cE(A,\tilde A)\cE(\tilde w,w)}{\cE(A,w)\cE(A,\tilde w)\cE(\tilde A,w)\cE(\tilde A,\tilde w)},
 \]
 and the last factor is finite and nonzero. Since $\Psi_\Om>0$ (Lemma~\ref{lem:Psi}), $\theta[\delta](\mathbf e(w))\ne0$ along any path in $\Om$ along which $\mathbf e$ is continued.
 
@@ -620,11 +623,11 @@ Continuing $\mathbf e$ along $\gamma$ we get $\mathbf e(w_r)=\mathbf e(w_l)-2\re
 \[
 \int_{\tilde w(t)}^{w(t)}\nu=\frac{i}{\pi}P^{-1}\boldsymbol\omega(w(t))=iT\boldsymbol\omega(w(t)),\qquad\boldsymbol\omega:=(\omega_1,\dots,\omega_g)^T.
 \]
-By Lemma~\ref{lem:gluing}, $\cS(w,\tilde w)=iS(w,w)\sqrt{dw}\sqrt{d\tilde w}$ with $S(w,w)=\norm{S(\cdot,w)}^2>0$, and $E(w,\tilde w)$ is finite and nonzero for $w\in\Om\setminus\{\infty\}$. By Result~\ref{res:fay} with $m=1$, the real continuous function $t\mapsto\theta[\delta](iT\boldsymbol\omega(w(t)))$ has no zeros on $(0,1)$. At $t=0$ its value is $\theta[\delta](0)\ne0$, and at $t=1$ it is $\theta[\delta](iTe_j)=e^{\pi T_{jj}}(-1)^{2\beta_j}\theta[\delta](0)$. Hence $\beta_j=0$.
+By Lemma~\ref{lem:gluing}, $\cS(w,\tilde w)=iS(w,w)\sqrt{dw}\sqrt{d\tilde w}$ with $S(w,w)=\norm{S(\cdot,w)}^2>0$, and $\cE(w,\tilde w)$ is finite and nonzero for $w\in\Om\setminus\{\infty\}$. By Result~\ref{res:fay} with $m=1$, the real continuous function $t\mapsto\theta[\delta](iT\boldsymbol\omega(w(t)))$ has no zeros on $(0,1)$. At $t=0$ its value is $\theta[\delta](0)\ne0$, and at $t=1$ it is $\theta[\delta](iTe_j)=e^{\pi T_{jj}}(-1)^{2\beta_j}\theta[\delta](0)$. Hence $\beta_j=0$.
 \end{proof}
 
 \begin{remark}\label{rem:genus0}
-If $n=1$, then $\Omh$ is the Riemann sphere, Lemma~\ref{lem:gluing} holds with the same proof, and $\cS(x,y)=(x-y)^{-1}\sqrt{dx}\sqrt{dy}$ in a global coordinate $x$. In this case we put $\Theta:\equiv1$ and $E(x,y):=(x-y)(dx\,dy)^{-1/2}$; then \eqref{eq:fay} is Cauchy's determinant formula $\det[(x_i-y_j)^{-1}]=\prod_{i<j}(x_i-x_j)(y_j-y_i)/\prod_{i,j}(x_i-y_j)$.
+If $n=1$, then $\Omh$ is the Riemann sphere, Lemma~\ref{lem:gluing} holds with the same proof, and $\cS(x,y)=(x-y)^{-1}\sqrt{dx}\sqrt{dy}$ in a global coordinate $x$ on $\Omh\cong\Chat$ in which all points at which $\cS$ is evaluated are finite; for instance, a M\"obius transform of the coordinate $x_1$, which is global when $n=1$ (in $x_1$ itself the point $A=\infty$ lies at $x_1=\infty$). In this case we put $\Theta:\equiv1$ and $\cE(x,y):=(x-y)(dx\,dy)^{-1/2}$; then \eqref{eq:fay} is Cauchy's determinant formula $\det[(x_i-y_j)^{-1}]=\prod_{i<j}(x_i-x_j)(y_j-y_i)/\prod_{i,j}(x_i-y_j)$. Both sides of it transform as products of half-differentials, so it is invariant under M\"obius changes of coordinate.
 \end{remark}
 
 \section{The kernel \texorpdfstring{$K_w$}{K\_w} and the proof of Theorem~\ref{thm:main}}\label{sec:identity}
@@ -634,7 +637,7 @@ For $w\in\Om\setminus\{\infty\}$ define the meromorphic function on a neighborho
 \begin{equation}\label{eq:Qw}
 Q_w:=-\big(qF_w'-q'F_w\big)-\big(HG_w'-H'G_w\big)-\frac{\Lambda_w^2}{\Psi_\Om(w)}.
 \end{equation}
-Write $\nu=\boldsymbol\nu(z)\,dz$ on $\Om$ with $\boldsymbol\nu(z)=\frac{1}{2\pi}P^{-1}(\eta_1(z),\dots,\eta_g(z))^T$, and let $\nabla^2\log\Theta$ denote the real Hessian of $x\mapsto\log\Theta(x)$ on $\R^g$ (recall that $\Theta>0$ on $\R^g$ by Lemma~\ref{lem:hessian}).
+Write $\nu=\boldsymbol\nu(z)\,dz$ on $\Om$ with $\boldsymbol\nu(z)=\frac{1}{2\pi}P^{-1}(\eta_1(z),\dots,\eta_g(z))^T$, and let $\nabla^2\log\Theta$ denote the real Hessian of $x\mapsto\log\Theta(x)$ on $\R^g$ (by Lemma~\ref{lem:hessian} below, $\Theta>0$ on $\R^g$).
 
 \begin{proposition}\label{prop:holo}
 For $w\in\Om\setminus\{\infty\}$ and $z\in\conj\Om\setminus\{w,\infty\}$,
@@ -645,26 +648,26 @@ If $n=1$, then $Q_w\equiv0$.
 \end{proposition}
 
 \begin{proof}
-Let $z_1,z_2\in\Om\setminus\{w,\infty\}$ be distinct and consider the $3\times3$ matrix $M_3:=[\cS(x_i,y_k)]$ with $(x_1,x_2,x_3)=(z_1,A,\tilde A)$ and $(y_1,y_2,y_3)=(z_2,w,\tilde w)$, in the coordinates of \eqref{eq:U}. Its lower right $2\times2$ block is $U(w)$; its first row is $\big(L(z_1,z_2),\,L(z_1,w),\,iS(z_1,w)\big)$ and its first column is $\big(L(z_1,z_2),\,iq(z_2),\,-H(z_2)\big)^T$, up to the factors $\sqrt{dz_1}$, $\sqrt{dz_2}$. Since
+Let $p_1,p_2\in\Om\setminus\{w,\infty\}$ be distinct and consider the $3\times3$ matrix $M_3:=[\cS(x_i,y_k)]$ with $(x_1,x_2,x_3)=(p_1,A,\tilde A)$ and $(y_1,y_2,y_3)=(p_2,w,\tilde w)$, in the coordinates of \eqref{eq:U}. Its lower right $2\times2$ block is $U(w)$; its first row is $\big(L(p_1,p_2),\,L(p_1,w),\,iS(p_1,w)\big)$ and its first column is $\big(L(p_1,p_2),\,iq(p_2),\,-H(p_2)\big)^T$, up to the factors $\sqrt{dz}(p_1)$, $\sqrt{dz}(p_2)$, where $\sqrt{dz}(p)$ denotes the frame $\sqrt{dz}$ of $\cL$ at $p$. Since
 \[
 U(w)^{-1}=\frac{1}{\Psi_\Om(w)}\begin{pmatrix}-i\conj{q(w)}&\conj{H(w)}\\H(w)&iq(w)\end{pmatrix},
 \]
 a direct computation of the Schur complement gives
 \begin{equation}\label{eq:schur}
-\cN(z_1,z_2):=\frac{\det M_3}{\det U(w)}=\Big(L(z_1,z_2)-\frac{F_w(z_1)q(z_2)+G_w(z_1)H(z_2)}{\Psi_\Om(w)}\Big)\sqrt{dz_1}\sqrt{dz_2}.
+\cN(p_1,p_2):=\frac{\det M_3}{\det U(w)}=\Big(L(p_1,p_2)-\frac{F_w(p_1)q(p_2)+G_w(p_1)H(p_2)}{\Psi_\Om(w)}\Big)\sqrt{dz}(p_1)\sqrt{dz}(p_2).
 \end{equation}
 On the other hand, divide \eqref{eq:fay} for $m=3$ by \eqref{eq:fay} for $m=2$ and by
 \[
-\cS(z_1,z_2)=\frac{\Theta\big(\int_{z_2}^{z_1}\nu\big)}{\Theta(0)\,E(z_1,z_2)}
+\cS(p_1,p_2)=\frac{\Theta\big(\int_{p_2}^{p_1}\nu\big)}{\Theta(0)\,\cE(p_1,p_2)}
 \]
-(Proposition~\ref{prop:delta}, or Remark~\ref{rem:genus0} if $n=1$). All prime forms not involving $z_1$ or $z_2$ cancel, and so does $E(z_1,z_2)$, which gives
+(Proposition~\ref{prop:delta}, or Remark~\ref{rem:genus0} if $n=1$). All prime forms not involving $p_1$ or $p_2$ cancel, and so does $\cE(p_1,p_2)$, which gives
 \begin{equation}\label{eq:ratio}
-\frac{\cN(z_1,z_2)}{\cS(z_1,z_2)}=\frac{h(z_1)}{h(z_2)}\cdot\frac{\Theta\big(\mathbf e(w)+\int_{z_2}^{z_1}\nu\big)\,\Theta(0)}{\Theta(\mathbf e(w))\,\Theta\big(\int_{z_2}^{z_1}\nu\big)},
+\frac{\cN(p_1,p_2)}{\cS(p_1,p_2)}=\frac{h(p_1)}{h(p_2)}\cdot\frac{\Theta\big(\mathbf e(w)+\int_{p_2}^{p_1}\nu\big)\,\Theta(0)}{\Theta(\mathbf e(w))\,\Theta\big(\int_{p_2}^{p_1}\nu\big)},
 \end{equation}
-where $h(z):=E(z,A)E(z,\tilde A)/\big(E(z,w)E(z,\tilde w)\big)$.
-Now fix $z$ and let $z_1=z+\epsilon/2$, $z_2=z-\epsilon/2$ with $\epsilon\to0$. We compare the coefficients of $\epsilon^2$ in the logarithms of both sides of \eqref{eq:ratio}.
+where $h(p):=\cE(p,A)\cE(p,\tilde A)/\big(\cE(p,w)\cE(p,\tilde w)\big)$.
+Now fix $z$ and let $p_1=z+\epsilon/2$, $p_2=z-\epsilon/2$ with $\epsilon\to0$. We compare the coefficients of $\epsilon^2$ in the logarithms of both sides of \eqref{eq:ratio}.
 
-Since $L(z_1,z_2)-(z_1-z_2)^{-1}$ is holomorphic and antisymmetric, $L(z+\frac\epsilon2,z-\frac\epsilon2)=\epsilon^{-1}+O(\epsilon)$ and $L(z+\frac\epsilon2,z-\frac\epsilon2)^{-1}=\epsilon+O(\epsilon^3)$. Expanding the numerator in \eqref{eq:schur},
+Since $L(p_1,p_2)-(p_1-p_2)^{-1}$ is holomorphic and antisymmetric, $L(z+\frac\epsilon2,z-\frac\epsilon2)=\epsilon^{-1}+O(\epsilon)$ and $L(z+\frac\epsilon2,z-\frac\epsilon2)^{-1}=\epsilon+O(\epsilon^3)$. Expanding the numerator in \eqref{eq:schur},
 \[
 \frac{\cN}{\cS}=1-\frac{\Lambda_w(z)}{\Psi_\Om(w)}\,\epsilon-\frac{(qF_w'-q'F_w)+(HG_w'-H'G_w)}{2\Psi_\Om(w)}\,\epsilon^2+O(\epsilon^3),
 \]
@@ -825,6 +828,8 @@ Let $E$ and $F$ be disjoint compact sets that are finite unions of disjoint clos
 
 \bibitem{Ahl47} L.~V.~Ahlfors, \emph{Bounded analytic functions}, Duke Math. J. \textbf{14} (1947), 1--11.
 
+\bibitem{Ati71} M.~F.~Atiyah, \emph{Riemann surfaces and spin structures}, Ann. Sci. \'Ecole Norm. Sup. (4) \textbf{4} (1971), no.~1, 47--62. \url{https://doi.org/10.24033/asens.1205}
+
 \bibitem{BC96} J.~A.~Ball and K.~F.~Clancey, \emph{Reproducing kernels for Hardy spaces on multiply connected domains}, Integral Equations Operator Theory \textbf{25} (1996), no.~1, 35--57. \url{https://doi.org/10.1007/BF01192041}
 
 \bibitem{Bel92} S.~R.~Bell, \emph{The Cauchy Transform, Potential Theory, and Conformal Mapping}, CRC Press, Boca Raton, FL, 1992.
@@ -835,11 +840,13 @@ Let $E$ and $F$ be disjoint compact sets that are finite unions of disjoint clos
 
 \bibitem{Hej72} D.~A.~Hejhal, \emph{Theta Functions, Kernel Functions, and Abelian Integrals}, Mem. Amer. Math. Soc., No.~129, American Mathematical Society, Providence, RI, 1972.
 
+\bibitem{Joh80} D.~Johnson, \emph{Spin structures and quadratic forms on surfaces}, J. London Math. Soc. (2) \textbf{22} (1980), no.~2, 365--373. \url{https://doi.org/10.1112/jlms/s2-22.2.365}
+
 \bibitem{Mel95} M.~S.~Mel'nikov, \emph{Analytic capacity: discrete approach and curvature of measure}, Sb. Math. \textbf{186} (1995), no.~6, 827--846. \url{https://doi.org/10.1070/SM1995v186n06ABEH000045}
 
 \bibitem{NGV24} M.~M.~S.~Nasser, C.~C.~Green and M.~Vuorinen, \emph{Fast computation of analytic capacity}, Comput. Methods Funct. Theory (2024). \url{https://doi.org/10.1007/s40315-024-00547-2}
 
-\bibitem{RSD17} O.~Regev and N.~Stephens-Davidowitz, \emph{An inequality for Gaussians on lattices}, SIAM J. Discrete Math. \textbf{31} (2017), no.~2. \url{https://doi.org/10.1137/15M1052226}
+\bibitem{RSD17} O.~Regev and N.~Stephens-Davidowitz, \emph{An inequality for Gaussians on lattices}, SIAM J. Discrete Math. \textbf{31} (2017), no.~2, 749--757. \url{https://doi.org/10.1137/15M1052226}
 
 \bibitem{Sch46} M.~Schiffer, \emph{Hadamard's formula and variation of domain-functions}, Amer. J. Math. \textbf{68} (1946), 417--448.
 
@@ -856,6 +863,8 @@ Let $E$ and $F$ be disjoint compact sets that are finite unions of disjoint clos
 \bibitem{Yam99} A.~Yamada, \emph{Positive differentials, theta functions and Hardy $H^2$ kernels}, Proc. Amer. Math. Soc. \textbf{127} (1999), no.~5, 1399--1408.
 
 \bibitem{YR13} M.~Younsi and T.~Ransford, \emph{Computation of analytic capacity and applications to the subadditivity problem}, Comput. Methods Funct. Theory \textbf{13} (2013), no.~3, 337--382. \url{https://doi.org/10.1007/s40315-013-0026-y}
+
+\bibitem{Zho26} D.~Zhong, \emph{Smith's slope problem and finite variations of analytic capacity}, preprint (2026), arXiv:2611.38513. \url{https://arxiv.org/abs/2611.38513}
 
 \end{thebibliography}
 

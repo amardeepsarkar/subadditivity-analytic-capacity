@@ -1,0 +1,44 @@
+import AnalyticCapacitySubadditivity
+
+/-!
+Independent kernel axiom audit for `AnalyticCapacitySubadditivity`.
+Run with: `lake env lean scripts/verify.lean` or `python3 scripts/check_axioms.py`.
+-/
+
+-- Headline theorems (100% unconditional, zero extra hypotheses)
+#print axioms AnalyticCapacitySubadditivity.constant_one_subadditivity_unconditional
+#print axioms AnalyticCapacitySubadditivity.strong_submodularity_disks_unconditional
+#print axioms AnalyticCapacitySubadditivity.constant_one_subadditivity_finset_unconditional
+
+-- Major unconditionally discharged pillars & engines
+#print axioms AnalyticCapacitySubadditivity.staticFayIdentity_unconditional
+#print axioms AnalyticCapacitySubadditivity.younsiRansfordTheorem71_unconditional
+#print axioms AnalyticCapacitySubadditivity.q_hl_ne_zero_unconditional
+#print axioms AnalyticCapacitySubadditivity.Psi_hl_pos_unconditional
+#print axioms AnalyticCapacitySubadditivity.analyticCapacity_eq_gamma_hl_unconditional
+#print axioms AnalyticCapacitySubadditivity.hasDerivAt_analyticCapacity_circle_unconditional
+#print axioms AnalyticCapacitySubadditivity.hasDerivAt_PsiCircle_radius_unconditional
+#print axioms AnalyticCapacitySubadditivity.Kw_hl_nonneg_of_staticFay
+#print axioms AnalyticCapacitySubadditivity.all_genus_boundary_kernel_nonneg
+#print axioms AnalyticCapacitySubadditivity.rsd_inequality
+#print axioms AnalyticCapacitySubadditivity.theta_log_hessian_sub_zero_nonneg
+#print axioms AnalyticCapacitySubadditivity.exists_ahlfors_function
+#print axioms AnalyticCapacitySubadditivity.analyticCapacity_outer_continuous
+#print axioms AnalyticCapacitySubadditivity.tendsto_analyticCapacity_union_closedBall
+#print axioms AnalyticCapacitySubadditivity.two_disk_strict_subadditivity_unconditional
+
+-- Non-vacuity and basic sanity theorems for `analyticCapacity`
+#print axioms AnalyticCapacitySubadditivity.analyticCapacity_nonneg
+#print axioms AnalyticCapacitySubadditivity.analyticCapacity_empty
+#print axioms AnalyticCapacitySubadditivity.analyticCapacity_closedBall
+#print axioms AnalyticCapacitySubadditivity.analyticCapacity_mono
+#print axioms AnalyticCapacitySubadditivity.analyticCapacity_finite_eq_zero
+
+-- Exact type signatures and core definitions
+#check @AnalyticCapacitySubadditivity.constant_one_subadditivity_unconditional
+#check @AnalyticCapacitySubadditivity.strong_submodularity_disks_unconditional
+#check @AnalyticCapacitySubadditivity.constant_one_subadditivity_finset_unconditional
+#print AnalyticCapacitySubadditivity.analyticCapacity
+#print AnalyticCapacitySubadditivity.admissibleValues
+#print AnalyticCapacitySubadditivity.IsAdmissible
+#print AnalyticCapacitySubadditivity.DiskFamily
